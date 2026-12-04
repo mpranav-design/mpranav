@@ -4,6 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>M.Pranav, Staff Product Designer</title>
+<meta name="description" content="Staff Product Designer. Four case files on how design gets practiced.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="M.Pranav, Staff Product Designer">
+<meta property="og:description" content="Four case files on how design gets practiced.">
+<meta property="og:image" content="media/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="media/og.jpg">
+<meta name="theme-color" content="#F4F1EA">
 
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..700&amp;family=Libre+Baskerville:ital,wght@0,400;1,400&amp;display=swap">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bangers&amp;display=swap">
@@ -2002,6 +2012,34 @@ body[data-th="btn"] #cs-p0 .cs-nbtn{transform:translateY(-3px) scale(1.05)}
 .cg-media{padding:0 clamp(18px,5vw,28px) clamp(20px,5vw,28px)}
 .cg-media:has(.cg-vid.phone){height:clamp(300px,82vw,420px);padding:0}
 .cg-vid.phone{top:22px;width:min(240px,58%)}
+}
+/* r74 mobile centering guard: the hero film tile and the case videos sit on the centre line of the phone column */
+/* r75 case video: fits whole, expands and closes fluidly */
+.cg-c.big .cg-media{align-items:center;position:relative;z-index:2}
+.cg-c.big .cg-vid.wide{aspect-ratio:3/2;height:auto;flex:none;width:100%;cursor:zoom-in}
+.cg-vv{object-fit:contain}
+.cg-vid:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.cg-vid::after{content:"";position:absolute;right:14px;bottom:14px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.45) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M9.5 2.5h4v4M6.5 13.5h-4v-4M13.5 2.5L9 7M2.5 13.5L7 9'/%3E%3C/svg%3E") center/16px no-repeat;opacity:.9;pointer-events:none}
+.cgx{position:fixed;inset:0;z-index:720;background:rgba(10,12,16,0);transition:background .55s cubic-bezier(.22,1,.36,1);touch-action:none}
+.cgx.on{background:rgba(10,12,16,.88)}
+.cgx-box{position:fixed;overflow:hidden;background:#000;border-radius:20px;box-shadow:0 40px 120px -30px rgba(0,0,0,.7);transition:left .6s cubic-bezier(.22,1,.36,1),top .6s cubic-bezier(.22,1,.36,1),width .6s cubic-bezier(.22,1,.36,1),height .6s cubic-bezier(.22,1,.36,1)}
+.cgx-box video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
+.cgx-x{position:fixed;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;opacity:0;transition:opacity .35s .25s}
+.cgx.on .cgx-x{opacity:1}
+.cgx-x svg{width:16px;height:16px}
+@media (max-width:860px){.cg-c.big .cg-media{align-items:stretch}.cg-c.big .cg-vid.wide{margin:0}}
+@media (prefers-reduced-motion:reduce){.cgx,.cgx-box{transition-duration:.01s}}
+@media (max-width:980px){
+.hx-in{justify-items:center}
+.hx-in>*{min-width:0}
+.hx-in>.hx-spec{justify-self:stretch;width:100%}
+.hx-in>.fv{justify-self:center;align-self:center;float:none;width:min(100%,360px);max-width:360px;margin-left:auto;margin-right:auto}
+.fv-btn{margin:0 auto}
+.fv-pv{object-position:50% 50%}
+.fv-pv,.fv-cv{left:0;right:0}
+.cg-c.big .cg-media{justify-content:center}
+.cg-c.big .cg-vid.wide{margin:0 auto}
+.cg-vv{object-position:50% 50%}
 }
 </style>
 
@@ -4046,7 +4084,7 @@ class Component extends DCLogic {
 
   /* ================= case videos: they play by themselves while on screen, muted, and rest when not ================= */
   cgvScan() {
-    const H = window.innerHeight, gx = document.getElementById('pgx'), hold = this.state.still || this._kv || this.state.vt || (gx && gx.classList.contains('on'));
+    const H = window.innerHeight, gx = document.getElementById('pgx'), hold = this._cgx || this.state.still || this._kv || this.state.vt || (gx && gx.classList.contains('on'));
     document.querySelectorAll('.cg-vid').forEach((el) => {
       const v = el.querySelector('video'); if (!v) return;
       const r = el.getBoundingClientRect(), vis = r.width > 0 && r.bottom > H * 0.08 && r.top < H * 0.92;
@@ -4055,6 +4093,46 @@ class Component extends DCLogic {
         if (v.paused) { const pr = v.play(); if (pr && pr.catch) pr.catch(() => {}); }
       } else if (!v.paused) { try { v.pause(); } catch (e) {} }
     });
+  }
+
+  /* ================= case video: expands from its slot to a large player, and flies back on close ================= */
+  cgvExpand(slot) {
+    if (this._cgx) return;
+    const v0 = slot.querySelector('video'); if (!v0) return;
+    const r = slot.getBoundingClientRect(), pf = document.getElementById('pf') || document.body;
+    const ov = document.createElement('div'); ov.className = 'cgx'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true'); ov.setAttribute('aria-label', 'Case video');
+    const box = document.createElement('div'); box.className = 'cgx-box';
+    const set = (x, y, w, h) => { box.style.left = x + 'px'; box.style.top = y + 'px'; box.style.width = w + 'px'; box.style.height = h + 'px'; };
+    set(r.left, r.top, r.width, r.height);
+    const v = document.createElement('video'); v.setAttribute('playsinline', ''); v.controls = true; v.loop = true; v.preload = 'auto';
+    v.src = v0.getAttribute('src') || v0.getAttribute('data-src'); v.poster = v0.getAttribute('poster') || '';
+    try { v.currentTime = v0.currentTime || 0; } catch (e) {}
+    box.appendChild(v);
+    const x = document.createElement('button'); x.type = 'button'; x.className = 'cgx-x'; x.setAttribute('aria-label', 'Close the video'); x.innerHTML = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M3 3l10 10M13 3L3 13"/></svg>';
+    ov.appendChild(box); ov.appendChild(x); pf.appendChild(ov);
+    try { v0.pause(); } catch (e) {}
+    const target = () => {
+      const a = (v.videoWidth && v.videoHeight) ? v.videoWidth / v.videoHeight : 1.5, W = window.innerWidth, H = window.innerHeight;
+      const mw = Math.min(1120, W - 32), mh = H - 112; let w = Math.min(mw, mh * a), h = w / a; return [(W - w) / 2, (H - h) / 2, w, h];
+    };
+    const st = { ov, box, v, v0, slot, set, target, closing: false };
+    this._cgx = st;
+    const go = () => { const t = target(); set(t[0], t[1], t[2], t[3]); };
+    requestAnimationFrame(() => requestAnimationFrame(() => { ov.classList.add('on'); go(); }));
+    v.addEventListener('loadedmetadata', go);
+    const p = v.play(); if (p && p.catch) p.catch(() => {});
+    const close = () => this.cgvCollapse();
+    x.addEventListener('click', close); ov.addEventListener('click', (e) => { if (e.target === ov) close(); });
+    st.key = (e) => { if (e.key === 'Escape') close(); }; document.addEventListener('keydown', st.key);
+    st.rs = () => { if (!st.closing) go(); }; window.addEventListener('resize', st.rs);
+    try { x.focus({ preventScroll: true }); } catch (e) {}
+  }
+  cgvCollapse() {
+    const st = this._cgx; if (!st || st.closing) return; st.closing = true;
+    try { st.v.pause(); st.v0.currentTime = st.v.currentTime || 0; } catch (e) {}
+    const r = st.slot.getBoundingClientRect(); st.set(r.left, r.top, r.width, r.height); st.ov.classList.remove('on');
+    document.removeEventListener('keydown', st.key); window.removeEventListener('resize', st.rs);
+    setTimeout(() => { try { st.ov.remove(); } catch (e) {} if (this._cgx === st) this._cgx = null; try { st.slot.focus({ preventScroll: true }); } catch (e) {} }, 640);
   }
 
   kvData() { return CV_DATA; }
@@ -5043,6 +5121,7 @@ void main(){
       pgxOpen: (e) => { const c = e && e.currentTarget; this.pgxOpen((c && c.getAttribute('data-gate')) || 'es'); }, pgxClose: () => this.pgxClose(), pgxGo: () => this.pgxGo(),
       pgxBack: (e) => { if (e && e.target && e.target.id === 'pgx') this.pgxClose(); },
       pgxKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); this.pgxGo(); } },
+      cgvOpen: (e) => { const c = e && e.currentTarget; if (c) this.cgvExpand(c); },
       cgOpen: (e) => { const c = e && e.currentTarget; if (c) this.kvOpen(parseInt(c.getAttribute('data-i'), 10) || 0, c); },
       kvClose: () => this.kvClose(), kvPrev: () => this.kvGo(-1), kvNext: () => this.kvGo(1),
       kvBack: (e) => { if (e && e.target && e.target.id === 'cvw') this.kvClose(); },
@@ -5273,7 +5352,7 @@ void main(){
             <span class="cg-ft"><button class="vb cs-nbtn" id="nb0" type="button" onClick="{{numEs}}" data-cur="numbers" aria-label="See the real numbers"><canvas class="vb-c" id="nb-c0" aria-hidden="true"></canvas><span class="vb-t">See the real numbers</span><canvas class="vb-g" id="nb-g0" aria-hidden="true"></canvas></button><button class="cg-go" type="button" data-gate="es" onClick="{{pgxOpen}}" aria-haspopup="dialog" data-cur="open">Open the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></button></span>
           </div>
           <div class="cg-media">
-            <div class="cg-vid es wide" id="cg-v0" data-i="0"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/ies-case-poster.jpg" data-src="./media/ies-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
+            <div class="cg-vid es wide" id="cg-v0" data-i="0" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/ies-case-poster.jpg" data-src="./media/ies-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
         <div class="cg-c cf-sa big rv d2" id="cs-p2" data-i="2">
@@ -5287,7 +5366,7 @@ void main(){
             <span class="cg-ft"><button class="vb cs-nbtn" id="nb2" type="button" onClick="{{numSa}}" data-cur="numbers" aria-label="See the real numbers"><canvas class="vb-c" id="nb-c2" aria-hidden="true"></canvas><span class="vb-t">See the real numbers</span><canvas class="vb-g" id="nb-g2" aria-hidden="true"></canvas></button><button class="cg-go" type="button" data-gate="sa" onClick="{{pgxOpen}}" aria-haspopup="dialog" data-cur="open">Open the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></button></span>
           </div>
           <div class="cg-media">
-            <div class="cg-vid sa wide" id="cg-v2" data-i="2"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/amazon-case-poster.jpg" data-src="./media/amazon-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
+            <div class="cg-vid sa wide" id="cg-v2" data-i="2" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/amazon-case-poster.jpg" data-src="./media/amazon-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
         <div class="cg-row small">

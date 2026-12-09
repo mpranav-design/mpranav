@@ -99,8 +99,6 @@ body{margin:0;background:#F8F9FA}
 .hx{position:relative;min-height:100vh;min-height:100svh;overflow:hidden;isolation:isolate;background:radial-gradient(120% 90% at 50% -12%,#FFFFFF 0%,#F4F6F8 50%,#ECEEF1 100%)}
 .hx::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;z-index:1;pointer-events:none;background:linear-gradient(rgba(248,249,250,0),var(--bg))}
 #hx-space{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;display:block}
-.hx-in{position:relative;z-index:2;max-width:var(--maxw);min-height:100vh;min-height:100svh;margin:0 auto;padding:calc(64px + clamp(24px,6vh,72px)) var(--m) clamp(88px,12vh,128px);display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,.75fr);gap:clamp(32px,4.5vw,72px);align-items:center}
-.hx-spec{position:relative;padding-top:56px}
 .tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border-radius:8px;border:0;background:#fff;box-shadow:0 0 0 1px rgba(31,31,31,.1),0 3px 8px -4px rgba(31,31,31,.25);font:500 12px/1.2 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:0;color:#2B2B2B;white-space:nowrap;font-style:normal;text-transform:none}
 .tag .sw{width:14px;height:14px;border-radius:4px;background:#F8F9FA;box-shadow:inset 0 0 0 1px rgba(31,31,31,.2)}
 button.tag{transition:box-shadow .2s var(--e-std)}
@@ -155,9 +153,6 @@ button.tag:hover{box-shadow:0 0 0 1px var(--sel),0 4px 10px -4px rgba(26,115,232
 .lnk{display:inline-flex;align-items:center;gap:6px;padding:10px 2px;font-weight:600;font-size:15px;color:var(--primary);text-decoration:none}
 .lnk .ar{display:inline-block;transition:transform .25s var(--e-std)}
 .lnk:hover .ar{transform:translateX(4px)}
-.hud{position:absolute;z-index:3;bottom:22px;margin:0;display:flex;align-items:center;gap:10px;font:500 11.5px/1 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:.03em;color:var(--muted);pointer-events:none;font-variant-numeric:tabular-nums;white-space:pre}
-.hud.l{left:max(var(--m),calc((100% - var(--maxw)) / 2 + var(--m)))}
-.hud.r{right:max(var(--m),calc((100% - var(--maxw)) / 2 + var(--m)))}
 .hud .live{width:6px;height:6px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 3px rgba(52,168,83,.18);animation:live 2.2s ease-in-out infinite}
 @keyframes live{50%{box-shadow:0 0 0 6px rgba(52,168,83,0)}}
 .hud .sc{position:relative;width:1px;height:22px;overflow:hidden;background:var(--outline)}
@@ -1041,7 +1036,6 @@ details.bf[open] .gl{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 
 /* ================= responsive ================= */
 @media (max-width:980px){
-  .hx-in{grid-template-columns:1fr;min-height:0;padding-top:calc(64px + clamp(32px,7vh,72px))}
   .cv{width:min(360px,100%)}
 }
 @media (max-width:860px){
@@ -1059,7 +1053,6 @@ details.bf[open] .gl{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
   .ct-meta,.ft-col{grid-template-columns:1fr 1fr}
   .gov-in{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
   .gov-in i:nth-child(n+5){display:none}
-  .hud.r{display:none}
 }
 @media (max-width:520px){
   .ct-meta,.ft-col{grid-template-columns:1fr}
@@ -1589,7 +1582,6 @@ body[data-th="num"] .it-num,body[data-th="a11y"] .ax-b{animation:thpulse 1.4s ea
 }
 
 /* r51 film slot: the label is a real button pill level with Take the tour, plus a ring that invites the click */
-@media (min-width:981px){.hx-in{align-items:stretch;align-content:center;min-height:100vh;min-height:100svh;padding-top:calc(80px + clamp(40px,7vh,84px));padding-bottom:clamp(72px,10vh,112px)}.hx-spec{padding-top:24px}.fv{display:flex;align-self:stretch;max-width:400px}.fv-btn{aspect-ratio:auto;height:100%;min-height:380px}}
 .fv-btn{box-shadow:inset 0 0 0 1px var(--outline);background:rgba(255,255,255,.4);transition:background .25s var(--e-std),box-shadow .25s var(--e-std)}
 .fv-btn:hover,.fv-btn:focus-visible{background:rgba(255,255,255,.8);box-shadow:inset 0 0 0 1px var(--outline-2),var(--el-1)}
 .fv-ln,.fv-pl{left:50%;right:auto;bottom:0;margin:0;transform:translateX(-50%);display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 22px 0 12px;border-radius:999px;font-size:15.5px;font-weight:600;letter-spacing:-.005em;white-space:nowrap}
@@ -1728,6 +1720,28 @@ body[data-th="btn"] #cs-p0 .cf-num::before{opacity:.5;transform:scale(1.06)}
 .cs-nbtn{width:200px;height:44px;border-radius:22px;border:0;padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .cs-nbtn .vb-c,.cs-nbtn .vb-g{left:-200px;top:-148px}
 .cs-nbtn .vb-t{font-size:14px}
+.nv{transition:width .6s cubic-bezier(.32,1.25,.42,1),border-radius .5s cubic-bezier(.32,1.25,.42,1),box-shadow .4s var(--e-std),opacity .35s var(--e-std)}
+.nv:not(.w1):not(.w2):not(.w3):not(.w4):not(.w5){max-height:44px}
+.nv.quiet{opacity:.4;pointer-events:none;filter:saturate(.5)}
+.hd{transform:translateZ(0);-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.hd.scrolled{background:rgba(248,249,250,.92)}
+.hx{isolation:isolate}
+.bk .bk-p .hw-vis,.hw-c .hw-vis{border-radius:clamp(20px,2.4vw,28px);overflow:hidden}
+.bk [data-belief-play]{display:block;border-radius:inherit;overflow:hidden}
+.hd.scrolled{background:rgba(248,249,250,.5);-webkit-backdrop-filter:saturate(1.8) blur(22px);backdrop-filter:saturate(1.8) blur(22px);box-shadow:0 1px 0 rgba(31,31,31,.08),0 8px 28px -18px rgba(31,31,31,.28)}
+.cg-c.cf-es.cf-es.cf-es{background:var(--primary-con);color:var(--on-primary-con)}
+.cg-c.cf-es .cf-logo{filter:brightness(0)}
+.cg-c.big.cf-es::before{background-image:radial-gradient(circle,rgba(4,30,73,.2) 1px,transparent 1.6px)}
+.cg-c.cf-es.cf-es .cg-go{background:rgba(4,30,73,.1);color:var(--on-primary-con)}
+.cg-c.cf-es .cg-go:hover{background:rgba(4,30,73,.18)}
+.cg-c.cf-es .cg-vid.wide{box-shadow:inset 0 0 0 1px rgba(4,30,73,.12)}
+.cg-c.cf-es .hl{--mark:#FDE293}
+.cs-p.cf-es.cf-es .cs-surf{background:var(--primary-con);color:var(--on-primary-con)}
+.cs-p.cf-es .cf-logo{filter:brightness(0)}
+.cs-p.cf-es .cs-tags span{background:rgba(4,30,73,.08)}
+.cs-p.cf-es .cg-go{background:rgba(4,30,73,.1);color:var(--on-primary-con)}
+.cs-p.cf-es .hl{--mark:#FDE293}
+.vb{background:transparent}.cs-nbtn,.vb.cs-nbtn{background:radial-gradient(120% 160% at 32% -10%,#4a4a50 0%,#0a0a0b 52%,#000 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 26px -12px rgba(0,0,0,.65);color:#fff}
 .cs-nbtn.flat{border-radius:22px}
 body[data-th="btn"] #cs-p0 .cs-nbtn{transform:translateY(-3px) scale(1.05)}
 /* r56 */
@@ -1972,7 +1986,6 @@ body[data-th="btn"] #cs-p0 .cs-nbtn{transform:translateY(-3px) scale(1.05)}
 @keyframes pgxno{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
 @media (prefers-reduced-motion:reduce){.pgx-box.no{animation:none}}
 /* hero film tile: the grid track can never grow past the screen, so the tile stays centred on phones */
-@media (max-width:980px){.hx-in{grid-template-columns:minmax(0,1fr)}.hx-spec{min-width:0}.fv{margin-left:auto;margin-right:auto}}
 
 /* r73 case files: big cards carry an autoplay video on the right, small cards sit two across below */
 .cg{display:flex;flex-direction:column;gap:clamp(14px,2vw,24px)}
@@ -2030,17 +2043,289 @@ body[data-th="btn"] #cs-p0 .cs-nbtn{transform:translateY(-3px) scale(1.05)}
 @media (max-width:860px){.cg-c.big .cg-media{align-items:stretch}.cg-c.big .cg-vid.wide{margin:0}}
 @media (prefers-reduced-motion:reduce){.cgx,.cgx-box{transition-duration:.01s}}
 @media (max-width:980px){
-.hx-in{justify-items:center}
-.hx-in>*{min-width:0}
-.hx-in>.hx-spec{justify-self:stretch;width:100%}
-.hx-in>.fv{justify-self:center;align-self:center;float:none;width:min(100%,360px);max-width:360px;margin-left:auto;margin-right:auto}
-.fv-btn{margin:0 auto}
-.fv-pv{object-position:50% 50%}
-.fv-pv,.fv-cv{left:0;right:0}
 .cg-c.big .cg-media{justify-content:center}
 .cg-c.big .cg-vid.wide{margin:0 auto}
 .cg-vv{object-position:50% 50%}
 }
+.bk-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,28px);margin:clamp(8px,1.5vw,20px) 0 clamp(28px,3.4vw,52px)}
+.bk-tab{position:relative;display:grid;align-content:start;gap:10px;padding:20px 8px 4px 0;margin:0;border:0;background:none;text-align:left;cursor:pointer;color:var(--ink-2);font:inherit;border-top:1px solid var(--outline-2);-webkit-tap-highlight-color:transparent;transition:color .3s var(--e-std)}
+.bk-tab::before{content:"";position:absolute;left:0;right:0;top:-2px;height:3px;background:var(--sel);transform:scaleX(0);transform-origin:left center;transition:transform .55s var(--e-dec)}
+.bk-tab[aria-selected="true"]::before{transform:scaleX(1)}
+.bk-tab .n{font:italic 400 clamp(26px,2.4vw,36px)/1 'Libre Baskerville',Georgia,serif;letter-spacing:-.04em;color:var(--muted);transition:color .3s var(--e-std)}
+.bk-tab .t{font-weight:600;font-size:clamp(15px,1.25vw,18px);line-height:1.28;letter-spacing:-.012em;text-wrap:balance}
+.bk-tab:hover .t{color:var(--ink)}
+.bk-tab[aria-selected="true"] .n{color:var(--sel)}
+.bk-tab[aria-selected="true"] .t{color:var(--ink)}
+.bk-tab:focus-visible{outline:2px solid var(--sel);outline-offset:4px;border-radius:4px}
+.bk-stage{display:grid;min-height:clamp(380px,34vw,520px)}
+.bk .bk-p.hw-c{grid-area:1/1;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:clamp(28px,5vw,80px);align-items:center;padding:0;margin:0;border:0;border-radius:0;background:transparent;background-image:none;box-shadow:none;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .45s var(--e-std),transform .55s var(--e-dec),visibility 0s .45s}
+.bk .bk-p.hw-c.on{opacity:1;visibility:visible;transform:none;transition:opacity .5s var(--e-std) .12s,transform .6s var(--e-dec) .12s,visibility 0s}
+.bk .bk-p .hw-vis{order:0;align-self:center;flex:none}
+.bk .bk-p .hw-txt{order:1;flex:none}
+.bk .bk-p .hw-n{margin:0 0 14px;font-size:clamp(44px,4.6vw,68px);color:var(--sel)}
+.bk .bk-p .hw-h{font-size:clamp(24px,2.3vw,34px);line-height:1.14}
+.bk .bk-p .hw-p{margin-top:14px;font-size:17px}
+.bk-more{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;margin:clamp(28px,3.4vw,48px) 0 0;padding:16px 0 0;border-top:1px dashed var(--outline-2);color:var(--ink-2);font-size:15px}
+.bk-mn{font:italic 400 22px/1 'Libre Baskerville',Georgia,serif;color:#5B3FA8}
+.bk-mt b{font-weight:600;color:var(--ink)}
+.bk-more .dw-go{margin-left:auto}
+@media (max-width:900px){
+.bk-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:calc(var(--m) * -1);margin-right:calc(var(--m) * -1);padding:0 var(--m) 6px;gap:18px;scrollbar-width:none}
+.bk-tabs::-webkit-scrollbar{display:none}
+.bk-tab{flex:0 0 min(72vw,280px);scroll-snap-align:start}
+.bk-stage{min-height:0}
+.bk .bk-p.hw-c{grid-template-columns:minmax(0,1fr);row-gap:22px;align-items:start}
+.bk-more .dw-go{margin-left:0}
+}
+@media (prefers-reduced-motion:reduce){.bk .bk-p.hw-c,.bk .bk-p.hw-c.on,.bk-tab::before{transition:none}}
+/* vault modal: same corners, outline and shadow as the rest of the site; Inter throughout; the red banner stays */
+.vt{border-radius:28px;box-shadow:0 0 0 1px rgba(31,31,31,.1),0 40px 100px -30px rgba(0,0,0,.5)}
+.vt-band{border-radius:28px 28px 0 0}
+.vt-body{border-radius:0 0 28px 28px;padding:26px 28px 24px}
+.vt-x{background:rgba(255,255,255,.94);color:var(--ink);box-shadow:none}
+.vt-h{font-family:'Inter','Helvetica Neue',Arial,sans-serif;color:var(--ink);font-size:clamp(24px,2.6vw,30px)}
+.vt-bait{margin:14px 0 0;padding:10px 14px;border:0;border-radius:12px;background:rgba(226,54,54,.07);font-size:15px;line-height:1.45}
+.vt-p{margin:12px 0 0;font-size:16px;line-height:1.5}
+.vt-acts{margin-top:26px;margin-bottom:6px}
+.vt-copy{margin-top:18px;font-family:'Inter','Helvetica Neue',Arial,sans-serif}
+/* ===== hero: a type specimen on the sky. It is also the last frame of the film ===== */
+.hero{--p:1;position:relative;max-width:var(--maxw);margin:0 auto;padding:0 var(--m);height:clamp(300px,calc(100vh - 64px),940px);height:clamp(300px,calc(100svh - 64px),940px);display:flex;flex-direction:column}
+.hx-area{position:relative;flex:1 1 auto;min-height:0}
+/* one shared row, centred on the sky; both columns sit on its floor, so the tour button and the film pill share a line */
+.hx-in{position:relative;height:100%;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-content:center;align-items:end;transition:opacity .45s var(--e-std)}
+.hero.on .hx-in{opacity:0;pointer-events:none}
+.hx-spec{position:relative;grid-column:1 / span 8;min-width:0;padding-top:52px}
+
+/* the film plays right here on the sky: no box, its white falls away */
+.film-wrap{position:absolute;inset:0;overflow:hidden;pointer-events:none;display:grid;place-items:center}
+.film-wrap[data-buf]::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2.5px solid rgba(31,31,31,.14);border-top-color:var(--primary);animation:hfspin .8s linear infinite}
+@keyframes hfspin{to{transform:rotate(360deg)}}
+.film{position:absolute;left:50%;top:50%;width:var(--fw,100%);height:var(--fh,100%);display:block;object-fit:contain;transform:translate(-50%,-50%);mix-blend-mode:multiply;opacity:0;transition:opacity .6s var(--e-std);-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent);mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.hero.on .film{opacity:1}
+
+/* specimen details: a swatch, a leader, baseline guides, a selection, a measured gap */
+.tag{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:8px;padding:5px 9px;border-radius:8px;border:0;background:#fff;box-shadow:0 0 0 1px rgba(31,31,31,.1),0 3px 8px -4px rgba(31,31,31,.25);font:500 12px/1.2 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:0;color:#2B2B2B;white-space:nowrap;font-style:normal;text-transform:none}
+.tag .swc{width:14px;height:14px;border-radius:4px;background:#F8F9FA;box-shadow:inset 0 0 0 1px rgba(31,31,31,.2)}
+button.tag{transition:box-shadow .2s var(--e-std)}
+button.tag:hover{box-shadow:0 0 0 1px var(--sel),0 4px 10px -4px rgba(26,115,232,.45)}
+.ld{position:absolute;z-index:2;width:1px;pointer-events:none;background:repeating-linear-gradient(#BDC1C6 0 3px,transparent 3px 6px)}
+.ld::after{content:"";position:absolute;left:-3px;bottom:-4px;width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:inset 0 0 0 1.5px #BDC1C6}
+.hx-h1{margin:0;font-weight:500;font-size:clamp(30px,min(4.6vw,7.4vh),76px);line-height:1.04;letter-spacing:-.03em;color:var(--ink-2)}
+.hx-ln{display:block;position:relative;width:max-content;max-width:100%}
+#hx-l1{font-weight:600;color:var(--ink)}
+#hx-l2{margin:.16em 0 .04em}
+.xg{position:absolute;left:-.04em;right:-.08em;height:1px;background:#4ECDE6;opacity:.8;pointer-events:none;z-index:0}
+.xg.a{top:.338em}.xg.b{top:.884em}
+.hx-sel{position:relative;white-space:nowrap;padding:0 .05em;color:var(--ink-2)}
+.hx-sel::before{content:"";position:absolute;inset:.1em -.03em .02em;border:1.5px solid var(--sel);background:rgba(26,115,232,.05);pointer-events:none}
+.hx-sel .k{position:absolute;z-index:1;width:8px;height:8px;background:#fff;box-shadow:inset 0 0 0 1.5px var(--sel)}
+.hx-sel .k.a{left:calc(-.03em - 4px);top:calc(.1em - 4px)}.hx-sel .k.b{right:calc(-.03em - 4px);top:calc(.1em - 4px)}
+.hx-sel .k.c{left:calc(-.03em - 4px);bottom:calc(.02em - 4px)}.hx-sel .k.d{right:calc(-.03em - 4px);bottom:calc(.02em - 4px)}
+.hx-dim{position:absolute;right:-.03em;top:calc(100% - .02em + 8px);display:block;line-height:0;pointer-events:none}
+.hx-dim .tag{position:relative;display:block;padding:4px 6px;border-radius:5px;background:var(--sel);color:#fff;box-shadow:none;font-size:11px;line-height:1.2;font-variant-numeric:tabular-nums}
+.hx-l3 .srf{font-size:.98em;color:var(--ink);padding-right:.04em}
+.dotw{position:relative;color:var(--primary)}
+.dotw::after{content:"";position:absolute;left:50%;bottom:.24em;width:.2em;height:.2em;border-radius:50%;border:1.5px solid rgba(26,115,232,.55);transform:translate(-50%,50%);opacity:0;pointer-events:none;animation:dring 2.8s var(--e-std) 1.2s infinite}
+@keyframes dring{0%{opacity:.9;transform:translate(-50%,50%) scale(1)}70%,100%{opacity:0;transform:translate(-50%,50%) scale(3.4)}}
+.dot-hit{position:absolute;left:50%;bottom:.24em;width:.8em;height:.8em;padding:0;border:0;border-radius:50%;background:transparent;transform:translate(-50%,50%);cursor:pointer}
+.hx-lede{margin:28px 0 0;max-width:33em;font-size:clamp(16px,1.18vw,18px);line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.hx-gap{position:relative;height:32px}
+.hx-gap i{position:absolute;left:0;top:0;bottom:0;width:22px;background:rgba(217,48,37,.08);border-top:1px solid rgba(217,48,37,.55);border-bottom:1px solid rgba(217,48,37,.55)}
+.hx-gap i::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(217,48,37,.55)}
+.hx-gap span{position:absolute;left:30px;top:50%;transform:translateY(-50%);font:500 11.5px/1 'Inter','Helvetica Neue',Arial,sans-serif;color:var(--red)}
+.hx-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px}
+.btn-p{display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:0 20px 0 12px;border-radius:999px;border:0;background:var(--primary);color:#fff;font-weight:600;font-size:15.5px;letter-spacing:-.005em;white-space:nowrap;box-shadow:var(--el-1);transition:background .2s var(--e-std),box-shadow .2s var(--e-std),transform .2s var(--e-std)}
+.btn-p:hover{background:var(--primary-hi);box-shadow:var(--el-2)}
+.btn-p:active{transform:scale(.98)}
+.btn-p .pl{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;transition:transform .3s var(--e-spring)}
+.btn-p:hover .pl{transform:scale(1.08)}
+.btn-p .pl svg{width:10px;height:10px;margin-left:2px}
+.btn-p .du{padding-left:12px;border-left:1px solid rgba(255,255,255,.3);font:500 12px/1 'Inter',sans-serif;opacity:.88}
+.lnk{display:inline-flex;align-items:center;gap:6px;padding:10px 2px;font-weight:600;font-size:15px;color:var(--primary);text-decoration:none}
+.lnk .ar{display:inline-block;transition:transform .25s var(--e-std)}
+.lnk:hover .ar{transform:translateX(4px)}
+
+/* the name: letters roll away to show another side of him */
+.hx-nm{position:relative;z-index:1;display:inline-block;overflow:hidden;vertical-align:bottom;padding-bottom:.08em;margin-bottom:-.08em;cursor:pointer;transition:width .38s var(--e-dec);outline:none}
+.hx-nm::after{content:"";position:absolute;left:.02em;right:.06em;bottom:.03em;height:3px;background:radial-gradient(circle,var(--primary) 1.1px,transparent 1.6px) 0 50%/7px 3px repeat-x;opacity:.55;transition:opacity .3s var(--e-std)}
+.hx-nm:hover::after,.hx-nm.rolled::after{opacity:0}
+.hx-nm:focus-visible{outline:2px solid var(--primary);outline-offset:4px;border-radius:6px}
+.nm-a{display:inline-flex;white-space:pre}
+.nm-p{position:absolute;left:0;top:0;bottom:.08em;display:inline-flex;align-items:center;white-space:pre;font-family:'Libre Baskerville',Georgia,serif;font-style:italic;font-weight:400;font-size:.6em;letter-spacing:-.02em;color:var(--primary)}
+.nm-a i,.nm-p i{display:inline-block;font-style:inherit;--d:0;transition:transform .38s var(--e-dec);transition-delay:calc(var(--d) * 11ms)}
+.nm-p i{transform:translateY(2.2em)}
+.nm-p.in i{transform:none}
+.nm-p.out i{transform:translateY(-2.4em)}
+.nm-p.snap i{transition:none !important}
+.nm-a.out i{transform:translateY(-112%)}
+.hx-nm:not(.touched) .nm-a i{animation:nmpeek 6.5s var(--e-std) 3.2s infinite;animation-delay:calc(3.2s + var(--d) * 45ms)}
+@keyframes nmpeek{0%,84%,100%{transform:none}89%{transform:translateY(-16%)}94%{transform:translateY(2%)}}
+.nm-a i:nth-child(2),.nm-p i:nth-child(2){--d:1}.nm-a i:nth-child(3),.nm-p i:nth-child(3){--d:2}.nm-a i:nth-child(4),.nm-p i:nth-child(4){--d:3}.nm-a i:nth-child(5),.nm-p i:nth-child(5){--d:4}.nm-a i:nth-child(6),.nm-p i:nth-child(6){--d:5}.nm-a i:nth-child(7),.nm-p i:nth-child(7){--d:6}.nm-a i:nth-child(8),.nm-p i:nth-child(8){--d:7}.nm-p i:nth-child(9){--d:8}.nm-p i:nth-child(10){--d:9}.nm-p i:nth-child(11){--d:10}.nm-p i:nth-child(12){--d:11}.nm-p i:nth-child(13){--d:12}.nm-p i:nth-child(14){--d:13}.nm-p i:nth-child(15){--d:14}.nm-p i:nth-child(16){--d:15}.nm-p i:nth-child(17){--d:16}.nm-p i:nth-child(18){--d:17}.nm-p i:nth-child(19){--d:18}.nm-p i:nth-child(20){--d:19}.nm-p i:nth-child(21){--d:20}.nm-p i:nth-child(22){--d:21}
+
+/* the hand-off: at 0:51 the film steps aside and the page sets its own last frame */
+@keyframes lnin{from{opacity:0;transform:translateY(.18em);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes annin{from{opacity:0}to{opacity:1}}
+.hero.land #hx-l1{animation:lnin .8s var(--e-dec) both}
+.hero.land #hx-l2{animation:lnin .8s var(--e-dec) .28s both}
+.hero.land .hx-l3{animation:lnin .8s var(--e-dec) .56s both}
+.hero.land .hx-lede,.hero.land .hx-cta,.hero.land .hx-gap{animation:annin .6s var(--e-std) 1s both}
+.hero.land .tag,.hero.land .ld,.hero.land .xg,.hero.land .hx-sel .k,.hero.land .hx-dim{animation:annin .5s var(--e-std) 1.3s both}
+.hero.land .hx-sel::before{animation:annin .5s var(--e-std) 1.2s both}
+
+/* the invitation: the film's own question mark, made of dots.
+   Trace it and it tells you how the film begins; it ends on the blue dot, the one real person. Click to play. */
+@property --qp{syntax:'<number>';inherits:true;initial-value:0}
+.q{grid-column:9 / span 4;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:14px}
+.q-art{display:block;padding:0;border:0;background:none;cursor:pointer;touch-action:none;-webkit-tap-highlight-color:transparent}
+.q-art svg{--qp:0;display:block;width:clamp(130px,12vw,184px);height:auto;overflow:visible;transition:--qp .9s var(--e-std)}
+.q.trace .q-art svg{transition:--qp .14s linear}
+.q.auto .q-art svg{transition:--qp 4.8s cubic-bezier(.45,0,.55,1)}
+.qd{transform-box:fill-box;transform-origin:center;transition:transform .5s var(--e-acc) var(--dd),opacity .35s var(--e-std) var(--dd)}
+.qf{animation:qf 5.5s ease-in-out infinite;animation-delay:var(--dl)}
+@keyframes qf{50%{transform:translateY(-2.5px)}}
+.qb{fill:#BDC1C6;transition:fill .3s var(--e-std)}
+.q:hover .qb{fill:#ADB2B8}
+.qi{fill:var(--ink-2);opacity:clamp(0,calc((var(--qp) - var(--s)) * 22),1)}
+.q.go .qd{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}
+.hero.land .qd{transition-timing-function:var(--e-std)}
+.q-dot{fill:var(--primary);transition:transform .45s var(--e-spring);transform-origin:100px 248px}
+.q.at .q-dot,.q-art:hover .q-dot{transform:scale(1.22)}
+.q.go .q-dot{transform:scale(1.5)}
+.q-ring{fill:none;stroke:rgba(26,115,232,.45);stroke-width:1.5;transform-origin:100px 248px;animation:qr 2.8s var(--e-std) infinite}
+.q-ring.b{animation-delay:1.4s}
+.q.go .q-ring{animation:qburst .8s var(--e-dec) forwards}
+@keyframes qr{0%{opacity:.9;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.6)}}
+@keyframes qburst{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(10)}}
+.q-side{display:flex;flex-direction:column;align-items:center;gap:12px}
+.q-cap{margin:0;min-height:2.8em;max-width:15em;text-align:center;font:500 13px/1.4 'Inter','Helvetica Neue',Arial,sans-serif;color:var(--muted);text-wrap:balance;transition:color .3s var(--e-std)}
+.q-cap.lit{color:var(--ink)}
+.q.at .q-ln{opacity:0}
+.q.at .q-pl{opacity:1;transform:none}
+.q-pill{position:relative;display:inline-grid;min-height:52px;padding:0;border:0;border-radius:999px;background:none;font-weight:600;font-size:15.5px;letter-spacing:-.005em;white-space:nowrap}
+.q-pill>span{grid-area:1 / 1;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:0 22px 0 14px;border-radius:999px;transition:opacity .3s var(--e-std),transform .4s var(--e-dec)}
+.q-ln{background:var(--surface);color:var(--primary);box-shadow:inset 0 0 0 1.5px var(--primary)}
+.q-pl{background:var(--primary);color:#fff;box-shadow:var(--el-1);opacity:0;transform:translateY(6px)}
+.q-pill:hover .q-ln,.q-pill:focus-visible .q-ln,.q:hover .q-ln{opacity:0}
+.q-pill:hover .q-pl,.q-pill:focus-visible .q-pl,.q:hover .q-pl{opacity:1;transform:none}
+.q-ic{flex:none;width:0;height:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-left:4px}
+
+/* the line under the sky: the film's beats, a crab who builds them, and Nav's status */
+.ruler{--rb:clamp(12px,calc(7vh - 10px),64px);position:relative;flex:none;padding-bottom:var(--rb)}
+.trk-hit{position:absolute;left:-8px;right:-8px;top:-14px;height:28px;z-index:2;cursor:pointer;touch-action:none}
+.hero.on .trk-hit{cursor:ew-resize}
+/* a quiet nudge to keep going, only while the film is not playing */
+.sc-cue{position:absolute;left:50%;bottom:4px;display:flex;flex-direction:column;align-items:center;gap:6px;padding:2px 10px;transform:translateX(-50%);color:var(--muted);text-decoration:none;font:500 10.5px/1 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;transition:opacity .4s var(--e-std),color .2s}
+.sc-cue:hover{color:var(--ink)}
+.sc-line{position:relative;display:block;width:1px;height:max(10px,min(24px,calc(var(--rb) - 24px)));overflow:hidden;background:var(--outline)}
+.sc-line::after{content:"";position:absolute;left:0;top:-40%;width:1px;height:40%;background:var(--ink-2);animation:scl 2s var(--e-std) infinite}
+@keyframes scl{to{top:100%}}
+.hero.on .sc-cue,.sc-cue.gone{opacity:0;pointer-events:none}
+@media (max-height:640px){.sc-t{display:none}.sc-line{height:max(8px,calc(var(--rb) - 10px))}}
+@media (max-height:460px){.sc-cue{display:none}}
+.lane{position:relative;height:64px}
+.trk{position:relative;height:1px;background:rgba(31,31,31,.12)}
+.fill{position:absolute;left:0;top:0;height:1px;width:calc(var(--p) * 100%);background:var(--ink-2)}
+.hero:not(.on) .fill{transition:width .9s var(--e-std)}
+.hero.fin .fill{transition:none}
+.hero.fin .sc-cue{opacity:0;pointer-events:none}
+.tk{position:absolute;top:-6px;z-index:6;width:20px;height:22px;margin-left:-10px;padding:0;border:0;background:none;cursor:pointer}
+.tk>i{position:absolute;left:50%;top:6px;width:1px;height:5px;background:var(--outline-2);transform:translateX(-50%);transition:height .2s var(--e-std),background .2s var(--e-std)}
+.tk.past>i{background:var(--ink-2)}
+.tk.cur>i,.tk:hover>i,.tk:focus-visible>i{height:9px;width:1.5px;background:var(--primary)}
+.tk .tip{position:absolute;bottom:calc(100% + 6px);left:50%;padding:6px 10px;border-radius:8px;background:var(--ink);color:#fff;font:500 12.5px/1.3 'Inter',sans-serif;white-space:nowrap;text-align:left;opacity:0;transform:translateX(-50%) translateY(4px);pointer-events:none;transition:opacity .15s var(--e-std),transform .2s var(--e-std)}
+.tk .tip em{font-style:normal;color:#A8C7FA;font-variant-numeric:tabular-nums;margin-right:8px}
+.tk.l .tip{left:0;transform:translateY(4px)}
+.tk.r .tip{left:auto;right:0;transform:translateY(4px)}
+.tk:hover .tip,.tk:focus-visible .tip{opacity:1;transform:translateX(-50%)}
+.tk.l:hover .tip,.tk.l:focus-visible .tip,.tk.r:hover .tip,.tk.r:focus-visible .tip{transform:none}
+/* the crab lives on "AI and systems"; when the film plays it jumps down onto the line and becomes the playhead */
+.crab-x{position:absolute;left:0;top:0;z-index:5;width:104px;height:63px;pointer-events:none;transform:translateX(var(--cx,0px));transition:transform .9s cubic-bezier(.45,0,.3,1)}
+.crab-y{width:100%;height:100%;transform:translateY(var(--cy,0px));transition:transform .9s cubic-bezier(.4,-.7,.5,1.15)}
+.crab-x:not(.placed){opacity:0}
+.crab-x:not(.placed),.crab-x:not(.placed) .crab-y,.hero.ride .crab-x,.hero.ride .crab-y,.hero.drag .crab-x,.hero.drag .crab-y{transition:none}
+/* bigger while it works on the headline, its line size once it jumps down */
+.crab-x{--csr:1.45}
+.crab{position:relative;display:block;width:100%;height:100%;padding:0;border:0;background:none;pointer-events:auto;filter:drop-shadow(0 3px 2px rgba(31,31,31,.12));-webkit-tap-highlight-color:transparent;transform:scale(var(--csr));transform-origin:50% 100%;transition:transform .8s cubic-bezier(.34,1.3,.64,1)}
+.hero.on .crab{transform:none;cursor:grab;touch-action:none}
+.hero.fin .crab{transform:none}
+.crab.drag{cursor:grabbing}
+.crab crab-builder{display:block;width:100%;pointer-events:none;--cb-paint:#444746}
+.hero.on .crab .bub{left:33%}
+.crab.drag .bub{left:69%}
+.crab .bub{position:absolute;left:42%;bottom:calc(100% + 2px);padding:4px 8px;border-radius:8px;background:var(--ink);color:#fff;font:500 11px/1.2 'Inter',sans-serif;white-space:nowrap;opacity:0;transform:translate(-50%,4px);transition:opacity .2s,transform .25s var(--e-spring);pointer-events:none}
+.crab.say .bub{opacity:1;transform:translate(-50%,0)}
+.hud-row{display:flex;align-items:center;gap:16px;min-height:44px}
+.hud{margin:0;display:flex;align-items:center;gap:10px;font:500 11.5px/1.2 'Inter','Helvetica Neue',Arial,sans-serif;letter-spacing:.03em;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.hud .live{width:6px;height:6px;border-radius:50%;background:var(--green-2);box-shadow:0 0 0 3px rgba(52,168,83,.18);animation:live 2.2s ease-in-out infinite}
+@keyframes live{50%{box-shadow:0 0 0 6px rgba(52,168,83,0)}}
+.hud.mid{flex:1;min-width:0;justify-content:center;overflow:hidden;text-overflow:ellipsis}
+.hud-r{display:flex;align-items:center;gap:4px}
+.tb{min-height:36px;padding:0 10px;border:0;border-radius:999px;background:none;font:500 12px/1 'Inter',sans-serif;letter-spacing:.02em;color:var(--ink-2);white-space:nowrap;transition:background .2s var(--e-std),color .2s}
+.tb:hover{background:var(--surface-3);color:var(--ink)}
+.tb.pri{color:var(--primary)}
+
+/* every size keeps the whole hero, the question mark and the crab's line on the first screen */
+@media (max-height:720px){
+  .hx-spec{padding-top:44px}
+  .hx-lede{margin-top:20px}
+  .q{gap:10px}
+  .q-art svg{width:clamp(110px,10vw,150px)}
+}
+@media (max-height:560px){
+  .hx-lede{display:none}
+  .hx-gap{height:18px}.hx-gap span,.hx-gap i{display:none}
+  .lane{height:48px}
+  .crab-x{width:80px;height:48px}
+  .hud-row{min-height:40px}
+  .q-art svg{width:96px}
+  .q-cap{display:none}
+}
+@media (max-width:980px){
+  .hx-spec{grid-column:1 / span 8}
+  .q{grid-column:9 / span 4}
+}
+@media (max-width:860px){
+  .hx-cta{gap:12px 18px}
+}
+@media (max-width:600px){
+  .hx-in{grid-template-columns:minmax(0,1fr);align-content:center;row-gap:16px}
+  .hx-spec{grid-column:1 / -1;padding-top:40px}
+  .q{grid-column:1 / -1;justify-self:start;flex-direction:row;align-items:center;gap:14px}
+  .q-art svg{width:56px}
+  .q-side{align-items:flex-start;gap:6px}
+  .q-cap{display:block;min-height:1.4em;max-width:none;text-align:left;font-size:12.5px}
+  .q-pill{min-height:44px;font-size:14.5px}
+  .q-pill>span{padding:0 18px 0 12px}
+  .hx-h1{font-size:clamp(30px,9.4vw,46px)}
+  .hx-ln{white-space:normal}
+  .hx-lede{margin-top:18px;font-size:15px;line-height:1.5}
+  .hx-gap{height:20px}.hx-gap span,.hx-gap i{display:none}
+  .hx-dim{display:none}
+  .hx-cta{flex-wrap:nowrap;gap:14px}
+  .btn-p{min-height:48px;padding:0 16px 0 9px;font-size:15px}
+  .lnk{max-width:9.6em;padding:4px 0;font-size:14.5px;line-height:1.3}
+  .lane{height:46px}
+  .crab-x{width:76px;height:46px;--csr:1.35}
+  .hud.mid,.tb .tbl{display:none}
+}
+@media (max-width:600px) and (max-height:700px){
+  .hx-h1{font-size:clamp(28px,8.4vw,40px)}
+  .hx-spec{padding-top:34px}
+  .hx-lede{margin-top:14px;font-size:14.5px}
+  .hx-gap{height:14px}
+  .q-art svg{width:48px}
+}
+@media (max-width:420px){.btn-p .du{display:none}}
+
+@media (prefers-reduced-motion:reduce){.hx-nm .nm-a i,.dotw::after,.qd circle,.q-ring{animation:none !important}}
+
+/* hero sits under the fixed header and keeps its full visible height */
+.hx{min-height:0}
+.hero{padding-top:64px;height:clamp(364px,100svh,1004px)}
+/* the sky carries the page colour and fades into the next section; the film line below it stays clear */
+.hx{background:none}
+.hx::after{display:none}
+#hx-space{background:radial-gradient(120% 90% at 50% -12%,#FFFFFF 0%,#F4F6F8 50%,#ECEEF1 100%);-webkit-mask-image:linear-gradient(#000 calc(100% - 170px),transparent);mask-image:linear-gradient(#000 calc(100% - 170px),transparent)}
 </style>
 
 <script data-belief-play-runtime>
@@ -2895,10 +3180,12 @@ body[data-th="btn"] #cs-p0 .cs-nbtn{transform:translateY(-3px) scale(1.05)}
 <script>
 
 try {
+
+try {
 /*!
  * <crab-builder> — a pixel crab that builds things. Transparent, loops forever, no dependencies.
  * Usage:  <script src="crab-builder.js"><\/script>   <crab-builder></crab-builder>
- * Attributes:  crop="x y w h" (default "300 110 1560 940")   paused   speed="1"
+ * Attributes:  crop="x y w h" (default "300 110 1560 940")   paused   speed="1"   mode="ride|carry|wait" (on a timeline)   dir="1|-1"
  * Theme with CSS custom properties: --cb-main, --cb-accent, --cb-second, --cb-ground
  */
 (function () {
@@ -3355,6 +3642,57 @@ kit.scene('done', {
 
   } });
 
+  // ---- on the line: poses the page asks for while its film plays ----
+  // mode="ride":  walks behind a paint roller that lays down the timeline, glancing up at the film now and then.
+  // mode="carry": picked up and dragged; it dangles, kicks and looks the way it is pulled (dir="1" or "-1").
+  // mode="wait":  the film is paused; it parks the roller, taps a foot and looks back at you.
+  // The roller's paint follows --cb-paint (default: the accent).
+  var LINE_CX = 820, LINE_RX = 1380, LINE_FY = 1040, LINE_S = 0.9;
+  function makeLine(stage) {
+    var box = document.createElement('div'); box.className = 'cb-scene'; box.hidden = true; stage.appendChild(box);
+    var R = W.R, P = 'var(--paint)';
+    var roller = R(-120, -36, 240, 72, P) + R(-120, -36, 240, 18, 'color-mix(in srgb, ' + P + ' 60%, var(--ground))') + R(-120, 12, 240, 24, 'color-mix(in srgb, ' + P + ' 72%, var(--second))');
+    var bits = '';
+    for (var i = 0; i < 9; i++) bits += '<rect class="line-bit" width="18" height="18" style="opacity:0;fill:' + (i % 3 ? P : 'color-mix(in srgb, ' + P + ' 55%, var(--ground))') + '"/>';
+    box.appendChild(K.h('<div class="ground"><svg class="art line-fg" viewBox="0 0 1920 1080" style="--paint:var(--cb-paint, var(--accent))">' + W.crab('line-crab') + '<line class="line-pole" stroke-width="16" style="stroke:var(--wood)"/><g class="line-roll"><g>' + roller + '</g></g>' + bits + '</svg></div>'));
+    var q = function (s) { return box.querySelector(s); };
+    return { box: box, crab: W.bindCrab(box, 'line-crab'), ant: q('.line-crab-ant'), pole: q('.line-pole'), roll: q('.line-roll'), bits: Array.prototype.slice.call(box.querySelectorAll('.line-bit')), cx: LINE_CX, lift: 0, tool: 1, last: -1 };
+  }
+  function blinkAt(t, per) { var ph = (t % per + per) % per; return ph < 0.16 ? Math.max(0.08, Math.abs(ph - 0.08) / 0.08) : 1; }
+  function drawLine(L, t, mode, dir) {
+    var dt = L.last < 0 ? 0 : Math.min(0.05, Math.max(0, t - L.last)); L.last = t;
+    var carry = mode === 'carry', wait = mode === 'wait', k = dt ? 1 - Math.exp(-dt * 10) : 1;
+    L.cx += ((carry ? LINE_RX : LINE_CX) - L.cx) * k;
+    L.lift += ((carry ? 120 : 0) - L.lift) * k;
+    L.tool += ((carry ? 0 : 1) - L.tool) * k;
+    var S = LINE_S, FY = LINE_FY, p, wk = 0;
+    if (carry) {
+      p = { x: L.cx, y: FY - L.lift + 8 * Math.sin(t * 9), s: S, sx: 0.96, sy: 1.07, rot: -dir * 7 + 3 * Math.sin(t * 7), aL: -72 + 16 * Math.sin(t * 15), aR: -72 + 16 * Math.sin(t * 15 + 1.7), gx: 40 * dir, gy: -14, blink: 1 };
+    } else if (wait) {
+      p = { x: L.cx, y: FY, s: S, sy: 0.97 + 0.012 * Math.sin(t * 2), aL: -6 + 3 * Math.sin(t * 2.2), aR: 26, gx: 6 * Math.sin(t * 0.7), gy: 12, blink: blinkAt(t, 3.4) };
+    } else {
+      wk = t * 11;
+      var up = K.eio(K.clamp01((Math.sin(t * 0.8) - 0.35) * 2.5));
+      p = { x: L.cx, y: FY, s: S, walk: wk, rot: 1.5, sy: 1 + 0.02 * Math.sin(wk * 2), aL: -6 + 12 * Math.sin(wk), aR: 22 + 3 * Math.sin(wk * 2), gx: 35 * (1 - up), gy: 24 - 58 * up, blink: blinkAt(t, 3.1) };
+    }
+    W.pose(L.crab, p);
+    if (carry) L.crab.legs.forEach(function (g, i) { g.setAttribute('transform', 'translate(0 ' + (22 + 14 * Math.sin(t * 16 + i * 1.3)).toFixed(1) + ')'); });
+    else if (wait) L.crab.legs.forEach(function (g, i) { var l = i === 3 && (t % 2.6) < 1.1 ? 24 * Math.max(0, Math.sin(t * 13)) : 0; g.setAttribute('transform', 'translate(0 ' + (-l).toFixed(1) + ')'); });
+    L.ant.style.opacity = (carry ? 0.95 : wait ? 0.25 + 0.15 * Math.sin(t * 2) : 0.4 + 0.2 * Math.sin(t * 4)).toFixed(2);
+    var tp = W.tip(p), rx = LINE_RX + (wait ? 0 : 5 * Math.sin(wk * 2)), ry = FY - 22 - (wait ? 0 : 3 * Math.abs(Math.sin(wk)));
+    L.pole.setAttribute('x1', tp.x.toFixed(1)); L.pole.setAttribute('y1', tp.y.toFixed(1));
+    L.pole.setAttribute('x2', rx.toFixed(1)); L.pole.setAttribute('y2', (ry - 22).toFixed(1));
+    L.roll.setAttribute('transform', 'translate(' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ') scale(' + S + ')');
+    L.pole.style.opacity = L.roll.style.opacity = L.tool.toFixed(2);
+    L.bits.forEach(function (el, i) {
+      if (mode !== 'ride') { el.style.opacity = 0; return; }
+      var q = ((t / 0.8 + i / L.bits.length) % 1 + 1) % 1;
+      el.setAttribute('x', (rx - 110 - q * 150 - (i % 3) * 14).toFixed(1));
+      el.setAttribute('y', (FY - 18 - 70 * Math.sin(Math.PI * q) * (0.35 + (i % 4) * 0.18)).toFixed(1));
+      el.style.opacity = (0.85 * (1 - q)).toFixed(2);
+    });
+  }
+
   // ---- the player ----
   var TOTAL = SCENES.reduce(function (a, s) { return a + s.dur; }, 0);
   var STARTS = []; SCENES.reduce(function (a, s) { STARTS.push(a); return a + s.dur; }, 0);
@@ -3374,6 +3712,7 @@ kit.scene('done', {
         var def = defs[s.id]; if (def.init) def.init.call(def, kit);
         return { box: box, def: def, kit: kit };
       });
+      this._line = makeLine(stage);
       this._applyCrop();
       this._t0 = 0; this._pausedAt = 0; this._visible = true;
       this._tick = this._tick.bind(this);
@@ -3399,6 +3738,14 @@ kit.scene('done', {
       this._pausedAt = t; this._draw(t);
     }
     _draw(t) {
+      var mode = this.getAttribute('mode');
+      if (this._line && (mode === 'ride' || mode === 'carry' || mode === 'wait')) {
+        this._scenes.forEach(function (s) { s.box.hidden = true; });
+        this._line.box.hidden = false;
+        drawLine(this._line, t, mode, this.getAttribute('dir') === '-1' ? -1 : 1);
+        return;
+      }
+      if (this._line) { this._line.box.hidden = true; this._line.last = -1; }
       var i = STARTS.length - 1; while (i > 0 && t < STARTS[i]) i--;
       this._scenes.forEach(function (s, k) { s.box.hidden = k !== i; });
       var s = this._scenes[i]; s.def.render.call(s.def, t - STARTS[i], s.kit);
@@ -3408,14 +3755,45 @@ kit.scene('done', {
 })();
 
 } catch (e) {}
+
+} catch (e) {}
 const PGX = {"es": {"s":"uIHMLZmRVer6LPqUHQG/4g==","v":"LDuJG6d8YjS+BKSI","c":"2IazzO/AWikhZFxSbwU9MQVfGk2Z+OEjxlzq8JGB7bhXpmBqPXE/2ChAX7zfTm3mG87f+lQDzpX3s8RKTU3NayARJnrveZuFgIqO3iXMdvhToaHZSKTI42Kl+sWzAcI89xqjoMOvv6taNEjTOl21dLIOArqZ4CRmh6GctFISaDozC8Rd8EhdO2TTYohM20AV7mBhADdVmkdkpoVx/kfDR9BI+gApbSndTsAr5UZRuEEH6RK0cRjjRiBprAO46mmBKx3p6w==","n":250000}, "sa": {"s":"xOPX5FI9INHWdNjXKNUyKg==","v":"xYqM0kn2PcN3wVxg","c":"JlKP05SgqUpcGUeEcUkTL3hzbaSSi3z9cQTealgTMy+7aMRQplsvnz2EzHm5hjb5eJWwttHaoUp8GlVUToAWTIpX4ekBIzP+fP1jJkk2ud/MGFrMvG9MeiLEX22j9tqo89CEjv7BZMIF/IdJmtMCUYoJ38beYgAwJqE/","n":250000}};
 const CV_DATA = [{"cls": "cf-es", "name": "Enterprise Suite", "org": "Enterprise Suite · Deal to cash", "role": "Staff Product Designer · design direction", "slides": [{"k": "Thesis", "big": "5 roles", "h": "Five roles touch a deal before it becomes revenue. Our team worked on what they share.", "p": "5 roles touch every deal after signing. The customer sees none of it."}, {"k": "The brief", "h": "Help sellers quote faster, and give customers a way to manage their own orders."}, {"k": "What was underneath", "p": "Once a deal is signed, the order passes through several teams and systems. The customer cannot see any of it, and each team holds only part of the picture."}, {"k": "What we did", "ul": ["Shaped a self serve order experience, so customers can see what they bought, what they will pay and what happens next, and resolve common issues without calling anyone.", "Tested demand before committing, and took early designs to customers.", "Designed with the other roles in mind: the order desk, customer success and implementation teams.", "Explored AI assistance for sellers preparing quotes, with people keeping the final decision."]}, {"k": "My role", "h": "experience strategy and design direction, working with two designers and partners across product, engineering and operations.", "tags": ["Agentic AI", "Self serve", "In development"]}]}, {"cls": "cf-bs", "name": "Bills & Subscriptions", "org": "Intuit · Bills & Subscriptions", "role": "Staff Product Designer · FY26", "slides": [{"k": "Thesis", "big": "4 questions", "h": "Billing is where trust is earned or lost. The team set out to make the page explain itself.", "p": "4 questions every customer asks of a bill: what do I owe, why did it change, what am I using, how do I pay?"}, {"k": "The brief", "h": "Refresh the Bills & Subscriptions page."}, {"k": "What was underneath", "p": "The page listed what customers own but gave little help in understanding a charge. Their questions ended up in spreadsheets and support calls."}, {"k": "What we did", "ul": ["Reviewed the page through a heuristic evaluation, customer research and a comparison with how other billing pages work.", "Made the case to leadership that the page should explain, not just display.", "Set a direction built around a clear billing summary, usage and limits kept in view, and AI help that explains a charge where the customer is looking.", "Kept it practical: it builds on existing platforms and is designed for price disclosure rules."]}, {"k": "My role", "h": "staff designer, working with a principal designer and a PM, and contributing research and competitive analysis.", "tags": ["AI insights", "Exec alignment", "Trust"]}]}, {"cls": "cf-sa", "name": "Super App", "org": "Amazon · Shopping app", "role": "UX Leader · 2022 to 2025", "slides": [{"k": "Thesis", "big": "7 → 1", "h": "Seven services sat behind one icon. With the team, we helped customers find them.", "p": "7 → 1 services, one app"}, {"k": "The brief", "h": "Make seven Amazon services feel like one app."}, {"k": "What was underneath", "p": "Customers knew the store names but not what each store was for. The stores blurred together, and most visits began on search or product pages, so a homepage fix alone would never reach them."}, {"k": "What we did", "ul": ["Worked on how customers discover stores: a consistent way for each store to show its value, with standardised motion that teams could adopt at scale.", "Helped write the frameworks and mechanisms so other teams could carry the work across emerging markets without me in the room.", "Contributed to discovery inside search and product pages, and to how colour and the app frame behave across the homepage and the pages after it."]}, {"k": "My role", "h": "design lead for the experience, working with a Design Director, researchers, co designers and engineers.", "tags": ["Discovery", "Frameworks", "Emerging markets"]}]}, {"cls": "cf-fr", "name": "Fresh", "org": "Amazon India · Fresh", "role": "UX Leader · value perception", "slides": [{"k": "Thesis", "big": "40→80%", "h": "Customers had the value in hand. They just couldn’t see it.", "p": "40→80% cashback utilisation, with a 1.1% lift in conversion"}, {"k": "The brief", "h": "Help customers see the value of Fresh."}, {"k": "What was underneath", "p": "The value was there, but customers could not see it. They knew cashback existed, but not what it was worth or where to use it."}, {"k": "What we did", "ul": ["Made the value easier to understand at the moments when customers were deciding.", "Cashback utilisation rose from 40% to 80%, and conversion grew by 1.1%.", "The solution then scaled beyond Fresh."]}, {"k": "My role", "h": "UX lead for the Fresh value experience, working with the Fresh team and partners.", "tags": ["Commerce", "Value perception", "+1.1% conversion"]}]}];
 const PHN = () => (window.matchMedia && window.matchMedia('(max-width:600px)').matches);
 class Component extends DCLogic {
   constructor(props) {
     super(props);
+    this.DUR = 57.5;
+    this.LAND = 50.7; /* the film's last beat (the headline) is set live by the page from here */
+    this.chapters = [
+      [0, 'make it better'], [3, 'AI can generate a thousand answers.'], [6, 'In a second.'],
+      [9, 'All built for the average person.'], [11, 'There’s just one problem.'], [14, 'That person doesn’t exist.'],
+      [17, 'Then who was it built for?'], [21, 'When real people struggle, we call them…'], [24, 'Confused. Impatient. Irrational.'],
+      [28, 'What if the system just wasn’t built for them?'], [33, 'A door shouldn’t need more signs telling you to push.'],
+      [39, 'It needs a better handle.'], [43, 'AI can make a thousand more signs.'], [47, 'I make it make sense.'],
+      [51, 'M.Pranav designs AI and systems that feel obvious.']
+    ];
+    /* the film's question mark, dot for dot; each dot knows the way to the blue one */
+    const Q = ['...#####...', '..#######..', '.###...###.', '.##.....##.', '.......###.', '......###..', '.....###...', '....###....', '....###....', '....###....'];
+    /* the stroke you trace: the centre line of the question mark, from the hook to the foot of the stem */
+    this.qC = [[30, 74], [34, 50], [54, 30], [100, 16], [146, 30], [166, 50], [168, 74], [156, 94], [136, 114], [116, 132], [100, 150], [100, 192]];
+    this.qAcc = [0];
+    for (let k = 1; k < this.qC.length; k++) this.qAcc.push(this.qAcc[k - 1] + Math.hypot(this.qC[k][0] - this.qC[k - 1][0], this.qC[k][1] - this.qC[k - 1][1]));
+    this.qLen = this.qAcc[this.qAcc.length - 1];
+    /* the premise of the film, told as you trace: it ends on the question */
+    this.premise = this.chapters.slice(0, 7).map((c) => c[1]);
+    this.qDots = [];
+    Q.forEach((row, j) => {
+      for (let i = 0; i < row.length; i++) if (row[i] === '#') {
+        const x = i * 20, y = (j + 0.5) * 20, d = Math.hypot(100 - x, 248 - y);
+        this.qDots.push({ x: x, y: y, s: (this.hfQProj(x, y) * 0.97).toFixed(3), dx: (100 - x) + 'px', dy: (248 - y) + 'px', dl: (-((i * 0.37 + j * 0.61) % 5)).toFixed(2) + 's', dd: Math.max(0, Math.round((230 - d) * 0.9)) + 'ms' });
+      }
+    });
+    this._p = 1;
+    this.hfLoop = this.hfLoop.bind(this);
     this.state = {
-      boot: 'on', lgcur: false, mode: 'idle', peek: false, toast: '', toastT: '', hover: null, islHover: false,
+      hf_mode: 'rest', hf_t: 57.5, hf_muted: false, hf_fk: 'w', hf_land: false, hf_qGo: false, hf_scrolled: false, hf_ride: false, hf_drag: false, hf_hint: false, hf_crabReady: false, hf_crabDir: 1, hf_fin: false, hf_coarse: false, hf_qTrace: false, hf_qAuto: false, hf_qAt: false, hf_qCapI: -1, hf_say: false,
+      bkSel: 0, boot: 'on', lgcur: false, mode: 'idle', peek: false, toast: '', toastT: '', hover: null, islHover: false,
       step: -1, paused: false, min: false, say: '', shown: 0,
       flipped: {}, cs: 0, csU: false, msgs: [], input: '', typing: false, big: false,
       sound: true, mood: '', sec: 'Intro', grid: false, cvPaused: false, copied: false, nmRolled: false, nmIdx: 0, nmTouched: false, ibOpen: false, ibTouched: false, plIdx: 0, plOpen: false, plTouched: false, nmOn: false, nmA: '', nmCur: 0, p0st: '', p1st: '', p0snap: false, p1snap: false, p0i: 0, p1i: 1, pwK: 0, pwTouched: false, xrIdx: 0, xrOn: false, xrFull: false, xrTouched: false, ivIdx: 0, ivTouched: false, xrAuto: '', rlPh: '', rlDn: false, bpYear: 2019, bpFast: false, skV: 20, skTouched: false, trS: 0, trY: 1, trFast: false, oStep: 'ask', oBigI: 0, ax: false, axSeen: false, vt: '', vtCopied: false, still: false, nonav: false, agStep: -1, tkR: 12, tkC: 0
@@ -3423,7 +3801,7 @@ class Component extends DCLogic {
     this.steps = [
       { el: 'top', hl: ['obvious'], name: 'Intro', ms: 7000, say: "Hi, I'm Nav. His job: designing AI and systems that feel obvious. I will show you the parts most people miss. Many of them wake up when you touch them." },
       { el: 'hx-nm', name: 'His name', ms: 9500, act: 'name', say: "Hover his name, or tap it on a phone. It rolls through five sides of him: design chef, optimistic contrarian, curator of defaults, systems gardener, taste editor." },
-      { el: 'fv', name: 'The film', ms: 8000, act: 'fv', say: "A question mark made of dots. Wake it and the blue dot blinks. Click, and every dot folds into that one, which opens a 57 second film about who it was built for." },
+      { sel: '.q-art', name: 'The film', ms: 8000, act: 'q', say: "Trace the question, or click it: the film plays right here on the page, and the crab becomes its playhead." },
       { el: 'top', name: 'Layout grid', ms: 7000, act: 'grid', desk: true, say: "The grid icon in the header shows the bones: twelve columns, 24 pixel gutters, real sizes. Nothing here sits where it does by accident." },
       { el: 'work', hl: ['flip'], name: 'Case files', ms: 7000, say: 'Four case files. Each has a surface and an underneath. Watch me open three of them.' },
       { el: 'cs-p0', hl: ['es'], cs: 0, noreveal: true, name: 'Open a case', ms: 6500, say: "Every case opens as a short story. Tap through it: the thesis, the work before the work, what we did." },
@@ -3432,10 +3810,10 @@ class Component extends DCLogic {
       { el: 'cs-p1', hl: ['bs'], cs: 1, name: 'Bills & Subscriptions', say: "Intuit. A bill that couldn't take a question. The team is helping it explain itself." },
       { el: 'path', hl: ['path'], name: 'Path', say: "Eleven years, five places. The titles changed. The questions didn't." },
       { el: 'beliefs', hl: ['invisible'], name: 'Beliefs', ms: 6500, say: 'Four beliefs and one in the making. Each one has something to touch. Let me show you.' },
-      { el: 'xr', name: 'Find the problem', ms: 7500, say: "Belief one. A loupe over a search box. Drag it across and see what people actually type, and the two questions behind any search box. Every search is a question the page didn't answer." },
-      { el: 'sk', name: 'The stakes balance', ms: 8000, say: "Belief two. A balance. Drag the red ruler and the weight moves from AI to you. The more at stake, the more a person decides." },
-      { sel: '.hw-lab .iv-wrap', name: 'Invisible design', ms: 8500, say: "Belief three. Ten small experiments about the mind, one at a time. Swipe or tap through them. You will feel most of them before you can explain them." },
-      { sel: '.hw-sys .hw-vis', name: 'Systems thinking', ms: 9000, say: "Belief four. Redesigns settle like sediment on bedrock: names, rules, data and permissions. Tap to add one, or drag a green node and watch everything above it reshape. That is where the care goes." },
+      { el: 'xr', bk: 0, name: 'Find the problem', ms: 7500, say: "Belief one. A loupe over a search box. Drag it across and see what people actually type, and the two questions behind any search box. Every search is a question the page didn't answer." },
+      { el: 'sk', bk: 1, name: 'The stakes balance', ms: 8000, say: "Belief two. A balance. Drag the red ruler and the weight moves from AI to you. The more at stake, the more a person decides." },
+      { sel: '.hw-lab .iv-wrap', bk: 2, name: 'Invisible design', ms: 8500, say: "Belief three. Ten small experiments about the mind, one at a time. Swipe or tap through them. You will feel most of them before you can explain them." },
+      { sel: '.hw-sys .hw-vis', bk: 3, name: 'Systems thinking', ms: 9000, say: "Belief four. Redesigns settle like sediment on bedrock: names, rules, data and permissions. Tap to add one, or drag a green node and watch everything above it reshape. That is where the care goes." },
       { el: 'numbers', name: 'The real numbers', ms: 13000, act: 'num', say: "These figures stay sealed. Press See the real numbers and find out why. Go on. It is the best button on the page." },
       { el: 'top', name: 'Comfort settings', ms: 9500, act: 'a11y', say: "The accessibility button up top opens comfort settings: sound, motion, and me. Every control is labelled for screen readers, and nothing depends on sight or sound alone." },
       { el: 'contact', hl: ['hello'], name: 'Contact', say: "That's the tour. Ask me anything, or say hello to him directly." }
@@ -3449,6 +3827,14 @@ class Component extends DCLogic {
 
   /* ================= lifecycle ================= */
   componentDidMount() {
+    try { this._hfScr = () => { const sc = (window.scrollY || document.documentElement.scrollTop || 0) > 8; if (sc !== this.state.hf_scrolled) this.setState({ hf_scrolled: sc }); }; window.addEventListener('scroll', this._hfScr, { passive: true }); } catch (e) {}
+    this._hfFitF = () => this.hfFit(); window.addEventListener('resize', this._hfFitF);
+    { const hsc = document.getElementById('screen'), hsp = document.getElementById('hx-spec'); if ('ResizeObserver' in window) { this._hfRo = new ResizeObserver(this._hfFitF); if (hsc) this._hfRo.observe(hsc); if (hsp) this._hfRo.observe(hsp); } }
+    this.hfSetP(1); this.hfFit(); try { this.hfWire(); } catch (e) {}
+    requestAnimationFrame(() => { this.hfPlaceCrab(); requestAnimationFrame(() => this.setState({ hf_crabReady: true })); });
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(this._hfFitF);
+    try { if (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) this.setState({ hf_coarse: true }); } catch (e) {}
+    this._autoT = []; this._autoS = setTimeout(() => this.hfAutoTrace(), 3200); this._autoI = setInterval(() => this.hfAutoTrace(), 12000);
     try { document.body.classList.add('js'); } catch (e) {}
     this.reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this.csBind(); this.csPeekLater();
@@ -3500,6 +3886,7 @@ class Component extends DCLogic {
   }
 
   componentWillUnmount() {
+    try { window.removeEventListener('scroll', this._hfScr); window.removeEventListener('resize', this._hfFitF); if (this._hfRo) this._hfRo.disconnect(); [this._raf, this._hfRaf, this._finRaf].forEach((x) => cancelAnimationFrame(x)); clearInterval(this._autoI); [this._goT, this._landT, this._cpT, this._autoS, this._rideT, this._hintT, this._hintT2, this._sayT].forEach((x) => clearTimeout(x)); (this._autoT || []).forEach((x) => clearTimeout(x)); } catch (e) {}
     window.removeEventListener('mousemove', this._move);
     window.removeEventListener('touchstart', this._tch); window.removeEventListener('touchmove', this._tch);
     window.removeEventListener('touchend', this._tchEnd); window.removeEventListener('touchcancel', this._tchEnd);
@@ -3523,26 +3910,41 @@ class Component extends DCLogic {
   tick() {
     const now = performance.now(), H = window.innerHeight, s = this.state;
     try { this.islandTick(); } catch (e) {}
+    try { this.nvQuietTick(now, s); } catch (e) {}
+    try { this.curRefresh(now); } catch (e) {}
     try { this.eyesTick(now, H, s); } catch (e) {}
     try { this.chromeTick(now, H, s); } catch (e) {}
     try { this.tourTick(now, s); } catch (e) {}
     try { this.drawSpace(now); } catch (e) {}
     try { this.drawCursor(); } catch (e) {}
-    try { this.spriteTick(now); } catch (e) {}
     try { this.cvTick(now); } catch (e) {}
     try { this.hwTick(now); } catch (e) {}
     try { this.vbTick(now); } catch (e) {}
-    try { this.fvTick(now); } catch (e) {}
     try { this.csTick(now); } catch (e) {}
     this.lastT = now;
   }
 
+  curRefresh(now) {
+    if (now - (this._crT || 0) < 120) return; this._crT = now;
+    const c = document.getElementById('cur'); if (!c || !this.hasMouse || !c.classList.contains('hov')) return;
+    const el = document.elementFromPoint(this.mx, this.my); if (!el || !el.closest) return;
+    const t = el.closest('[data-cur],[data-c],a,button,summary,.cf,.hx-nm,.ib');
+    if (t !== this._lastHov && this._over) this._over({ target: el });
+  }
+  // while a video plays or a modal is open the island collapses and goes quiet
+  nvQuietTick(now, s) {
+    const dq = document.querySelector('#fm.on,#pgx.on,.lb.on,.cvw.on,.ax.on,.cgx');
+    const q = !!(s.vt || dq || this._cgx || s.hf_mode === 'play');
+    if (q === !!this._nvq) return; this._nvq = q;
+    if (q && s.mode !== 'tour') { const u = { nvq: true, peek: false, hover: null }; if (s.mode === 'chat' || s.mode === 'outro') { u.mode = 'idle'; u.typing = false; } this.setState(u); } else this.setState({ nvq: q });
+  }
   // the island's height follows its content on a small spring
   islandTick() {
     const nv = document.getElementById('nv'), nvIn = document.getElementById('nv-in'); if (!nv || !nvIn) return;
     const target = Math.max(44, nvIn.scrollHeight);
     this.hv = (this.hv || 0) * 0.62 + (target - this.h) * 0.16;
     this.h += this.hv;
+    if (!isFinite(this.h) || !isFinite(this.hv)) { this.h = target; this.hv = 0; } if (this.h < 44) { this.h = 44; this.hv = 0; }
     if (Math.abs(target - this.h) < 0.3 && Math.abs(this.hv) < 0.3) { this.h = target; this.hv = 0; }
     const hs = this.h.toFixed(1);
     if (hs !== this._hs) { this._hs = hs; nv.style.height = hs + 'px'; try { document.documentElement.style.setProperty('--nvh', hs + 'px'); } catch (e) {} this.phoneAdjust(); }
@@ -3576,7 +3978,7 @@ class Component extends DCLogic {
   }
 
   chromeTick(now, H, s) {
-    const y = window.pageYOffset;
+    let y = window.pageYOffset || 0; try { const tp = document.getElementById('top'); if (tp) y = Math.max(y, -tp.getBoundingClientRect().top); } catch (e) {}
     // the header earns a surface once you leave the top
     const hd = document.getElementById('hd'); if (hd) { const sc = y > 8; if (sc !== this._sc) { this._sc = sc; hd.classList.toggle('scrolled', sc); } }
     const ha = document.getElementById('ha'); if (ha) { const o = Math.max(0.15, 1 - y / 900).toFixed(2); if (o !== this._hao) { this._hao = o; ha.style.opacity = o; } }
@@ -3767,12 +4169,12 @@ class Component extends DCLogic {
   }
 
   dur(i) { const st = this.steps[i]; return (st && st.ms) || this.STEP; }
-  stepEl(st) { if (!st) return null; return (st.el && document.getElementById(st.el)) || (st.sel && document.querySelector(st.sel)) || null; }
+  stepEl(st) { if (!st) return null; if (st.bk != null) this.bkPick(st.bk, true); return (st.el && document.getElementById(st.el)) || (st.sel && document.querySelector(st.sel)) || null; }
   tourLeave() { clearTimeout(this._actT); const f = this._leave; this._leave = null; if (f) { try { f(); } catch (e) {} } }
   tourAct(name) {
     const body = document.body, set = (v) => { try { body.setAttribute('data-th', v); } catch (e) {} }, clr = () => { try { body.removeAttribute('data-th'); } catch (e) {} };
     if (name === 'name') { this.nmStart(); const t = setTimeout(() => this.nmStop(), 6400); return () => { clearTimeout(t); this.nmStop(); }; }
-    if (name === 'fv') { this.fvWake(true, false, true); return () => this.fvWake(false); }
+    if (name === 'q') { this.hfAutoTrace(); return () => this.hfCancelAuto(); }
     if (name === 'grid') { this.setState({ grid: true }); this.sfx('snap'); return () => this.setState({ grid: false }); }
     if (name === 'btn') { set('btn'); return clr; }
     if (name === 'num') { set('num'); return clr; }
@@ -4133,6 +4535,283 @@ class Component extends DCLogic {
     const r = st.slot.getBoundingClientRect(); st.set(r.left, r.top, r.width, r.height); st.ov.classList.remove('on');
     document.removeEventListener('keydown', st.key); window.removeEventListener('resize', st.rs);
     setTimeout(() => { try { st.ov.remove(); } catch (e) {} if (this._cgx === st) this._cgx = null; try { st.slot.focus({ preventScroll: true }); } catch (e) {} }, 640);
+  }
+
+  /* ================= beliefs: one at a time, picked by the reader ================= */
+  bkPick(i, quiet) {
+    i = Math.max(0, Math.min(3, i | 0)); if (this.state.bkSel === i) return;
+    this.setState({ bkSel: i }); if (!quiet && this.sfx) { try { this.sfx('click'); } catch (e) {} }
+  }
+  bkKey(e) {
+    const k = e && e.key, cur = this.state.bkSel; let n = null;
+    if (k === 'ArrowRight' || k === 'ArrowDown') n = (cur + 1) % 4; else if (k === 'ArrowLeft' || k === 'ArrowUp') n = (cur + 3) % 4; else if (k === 'Home') n = 0; else if (k === 'End') n = 3;
+    if (n === null) return; e.preventDefault(); this.bkPick(n);
+    setTimeout(() => { const t = document.getElementById('bk-t' + n); if (t) { try { t.focus({ preventScroll: true }); } catch (x) {} } }, 30);
+  }
+
+  /* ---------- the film plays on the sky, then the page sets its last frame ---------- */
+  hfFit() {
+    const sc = document.getElementById('screen');
+    if (sc) {
+      const W = sc.clientWidth, H = sc.clientHeight;
+      if (W && H) {
+        let fk = this.state.hf_fk;
+        if (this.state.hf_mode === 'rest') fk = W < 700 && W / H < 1 ? 't' : 'w';
+        const tall = fk === 't', s = tall ? Math.min(W / 1080, H / (1920 * 0.48)) : Math.min(W / 1920, H / (1080 * 0.72));
+        sc.style.setProperty('--fw', ((tall ? 1080 : 1920) * s).toFixed(1) + 'px');
+        sc.style.setProperty('--fh', ((tall ? 1920 : 1080) * s).toFixed(1) + 'px');
+        if (fk !== this.state.hf_fk) this.setState({ hf_fk: fk });
+      }
+    }
+    this.hfPlaceCrab();
+  }
+  hfVid() { return document.getElementById('film'); }
+  // load the film smoothly: warm it up when idle, show a soft ring while it buffers
+  hfWire() {
+    const v = this.hfVid(), sc = document.getElementById('screen'); if (!v || !sc) return;
+    const on = () => sc.setAttribute('data-buf', '1'), off = () => sc.removeAttribute('data-buf');
+    ['waiting', 'stalled', 'seeking'].forEach((n) => v.addEventListener(n, () => { if (this.state.hf_mode === 'play') on(); }));
+    ['playing', 'canplay', 'seeked', 'pause', 'ended'].forEach((n) => v.addEventListener(n, off));
+    const c = navigator.connection || {};
+    if (!c.saveData && !/(^|-)2g$/.test(c.effectiveType || '')) setTimeout(() => { try { v.preload = 'auto'; if (v.readyState < 2) v.load(); } catch (e) {} }, 1600);
+  }
+  hfSetP(p) { this._p = Math.max(0, Math.min(1, p)); const s = document.getElementById('hero'); if (s) s.style.setProperty('--p', this._p.toFixed(4)); }
+  hfLoop(now) {
+    const v = this.hfVid();
+    if (!v || this.state.hf_mode !== 'play') { this._hfRaf = 0; return; }
+    if (v.currentTime >= this.LAND) { this.hfLand(); return; }
+    this.hfSetP(v.currentTime / this.DUR);
+    this.hfPlaceCrab();
+    if (!this._tT || now - this._tT > 250) { this._tT = now; this.setState({ hf_t: v.currentTime }); }
+    this._hfRaf = requestAnimationFrame(this.hfLoop);
+  }
+  hfPlay(from) {
+    const v = this.hfVid(); if (!v) return;
+    const fromRest = this.state.hf_mode === 'rest';
+    if (from !== undefined) { try { v.currentTime = from; } catch (e) {} this.hfSetP(from / this.DUR); }
+    v.muted = this.state.hf_muted;
+    try { const pr = v.play(); if (pr && pr.catch) pr.catch(() => this.setState({ hf_mode: 'pause' })); } catch (e) {}
+    clearTimeout(this._landT); this.hfCancelAuto(); cancelAnimationFrame(this._finRaf);
+    const u = { hf_mode: 'play', hf_land: false, hf_fin: false, hf_qGo: true, hf_t: from !== undefined ? from : v.currentTime };
+    /* the crab jumps down from the headline (or glides to a new beat), then rides the playhead */
+    if (fromRest || from !== undefined) {
+      u.hf_ride = false;
+      clearTimeout(this._rideT); this._rideT = setTimeout(() => { if (this.state.hf_mode !== 'rest') this.setState({ hf_ride: true }); }, 950);
+    }
+    this.setState(u, () => this.hfPlaceCrab());
+    if (fromRest && !this._hinted) {
+      this._hinted = true;
+      clearTimeout(this._hintT); this._hintT = setTimeout(() => { if (this.state.hf_mode !== 'rest') this.setState({ hf_hint: true }); }, 1300);
+      clearTimeout(this._hintT2); this._hintT2 = setTimeout(() => this.setState({ hf_hint: false }), 4200);
+    }
+    cancelAnimationFrame(this._hfRaf); this._hfRaf = requestAnimationFrame(this.hfLoop);
+  }
+  hfPause() { const v = this.hfVid(); if (v) { try { v.pause(); } catch (e) {} } this.setState({ hf_mode: 'pause' }); }
+  hfQPlay() {
+    if (this.state.hf_mode !== 'rest') return;
+    this.hfCancelAuto();
+    const svg = document.getElementById('q-svg'); if (svg) svg.style.setProperty('--qp', '1.04');
+    this.setState({ hf_qGo: true, hf_qTrace: false, hf_qAt: true, hf_qCapI: 6 });
+    clearTimeout(this._goT); this._goT = setTimeout(() => this.hfPlay(0), this.state.still ? 0 : 420);
+  }
+  hfLand() {
+    const v = this.hfVid(); if (v) { try { v.pause(); } catch (e) {} }
+    cancelAnimationFrame(this._hfRaf); this._hfRaf = 0;
+    clearTimeout(this._rideT); this._drag = null;
+    const svg = document.getElementById('q-svg'); if (svg) svg.style.setProperty('--qp', '0');
+    /* the page plays the film's last beat: the headline sets itself while the crab paints the line all the way to the end,
+       and only then climbs back up onto "AI and systems" */
+    cancelAnimationFrame(this._finRaf);
+    const p0 = this._p, t0 = performance.now(), dur = this.state.still ? 0 : 2200;
+    this.setState({ hf_mode: 'rest', hf_t: p0 * this.DUR, hf_land: true, hf_fin: dur > 0, hf_qGo: false, hf_ride: true, hf_drag: false, hf_hint: false, hf_qAt: false, hf_qCapI: -1 }, () => this.hfFit());
+    const step = (now) => {
+      const k = dur ? Math.min(1, (now - t0) / dur) : 1, e = 1 - Math.pow(1 - k, 1.6), p = p0 + (1 - p0) * e;
+      this.hfSetP(p); this.hfPlaceCrab();
+      if (k < 1) {
+        if (!this._tT2 || now - this._tT2 > 120) { this._tT2 = now; this.setState({ hf_t: p * this.DUR }); }
+        this._finRaf = requestAnimationFrame(step); return;
+      }
+      this.setState({ hf_fin: false, hf_ride: false, hf_t: this.DUR }, () => this.hfPlaceCrab());
+    };
+    this._finRaf = requestAnimationFrame(step);
+    clearTimeout(this._landT); this._landT = setTimeout(() => { this.setState({ hf_land: false }); this.hfPlaceCrab(); }, 2400);
+  }
+
+  /* ---------- the crab: parked on the selection at rest, the playhead while the film plays ---------- */
+  hfOff(el, stop) { let x = 0, y = 0; while (el && el !== stop) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return [x, y]; }
+  hfPlaceCrab() {
+    const hero = document.getElementById('hero'), cx = document.getElementById('crab-x'); if (!hero || !cx) return;
+    const cw = cx.offsetWidth || 104, ch = cx.offsetHeight || 63;
+    let x, y;
+    if (this.state.hf_mode !== 'rest' || this.state.hf_fin) {
+      const trk = document.getElementById('trk'); if (!trk) return;
+      const o = this.hfOff(trk, hero), tw = trk.offsetWidth;
+      /* the roller sits on the playhead; the crab walks behind it */
+      x = Math.max(o[0] - 0.4 * cw, Math.min(o[0] + tw - 0.69 * cw, o[0] + this._p * tw - 0.69 * cw));
+      y = o[1] - ch;
+    } else {
+      const sel = document.getElementById('hx-sel'), h1 = document.getElementById('hx-h1'); if (!sel) return;
+      const o = this.hfOff(sel, hero), fs = h1 ? parseFloat(getComputedStyle(h1).fontSize) || 60 : 60;
+      const cs = parseFloat(getComputedStyle(cx).getPropertyValue('--csr')) || 1;
+      x = o[0] + sel.offsetWidth - cw / 2 - cw * cs / 2; y = o[1] + fs * 0.1 - ch + 1;
+    }
+    hero.style.setProperty('--cx', x.toFixed(1) + 'px');
+    hero.style.setProperty('--cy', y.toFixed(1) + 'px');
+  }
+  hfSeekTo(p) {
+    const v = this.hfVid(), tt = Math.max(0, Math.min(p * this.DUR, this.LAND - 0.05));
+    if (v) { try { if (v.fastSeek && this._drag) v.fastSeek(tt); else v.currentTime = tt; } catch (e) {} }
+    this.hfSetP(tt / this.DUR); this.hfPlaceCrab();
+    this.setState({ hf_t: tt });
+  }
+  hfCrabDown(e) {
+    if (this.state.hf_mode === 'rest') return;
+    e.preventDefault();
+    this._drag = { id: e.pointerId, x0: e.clientX, moved: false, was: this.state.hf_mode === 'play' };
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+  }
+  hfCrabMove(e) {
+    const d = this._drag; if (!d || d.id !== e.pointerId) return;
+    const ddx = e.clientX - (d.lx == null ? d.x0 : d.lx); d.lx = e.clientX;
+    if (Math.abs(ddx) > 1) { const nd = ddx > 0 ? 1 : -1; if (nd !== this.state.hf_crabDir) this.setState({ hf_crabDir: nd }); }
+    if (!d.moved) {
+      if (Math.abs(e.clientX - d.x0) < 5) return;
+      d.moved = true;
+      const v = this.hfVid(); if (v) { try { v.pause(); } catch (x) {} }
+      cancelAnimationFrame(this._hfRaf); this._hfRaf = 0;
+      this.setState({ hf_drag: true, hf_hint: false, hf_mode: 'pause' });
+    }
+    const trk = document.getElementById('trk'); if (!trk) return;
+    const r = trk.getBoundingClientRect();
+    this.hfSeekTo((e.clientX - r.left) / (r.width || 1));
+  }
+  hfTrkDown(e) {
+    const trk = document.getElementById('trk'); if (!trk) return;
+    const r = trk.getBoundingClientRect(), p = Math.max(0, Math.min(1, (e.clientX - r.left) / (r.width || 1)));
+    if (this.state.hf_mode === 'rest') { if (p * this.DUR < 51) this.hfPlay(p * this.DUR); return; }
+    e.preventDefault();
+    try { e.currentTarget.setPointerCapture(e.pointerId); } catch (x) {}
+    this._drag = { id: e.pointerId, x0: e.clientX, lx: e.clientX, moved: true, was: this.state.hf_mode === 'play' };
+    const v = this.hfVid(); if (v) { try { v.pause(); } catch (x) {} }
+    cancelAnimationFrame(this._hfRaf); this._hfRaf = 0;
+    this.setState({ hf_drag: true, hf_hint: false, hf_mode: 'pause' });
+    this.hfSeekTo(p);
+  }
+  hfCrabUp(e) {
+    const d = this._drag; if (!d || d.id !== e.pointerId) return;
+    this._drag = null;
+    if (!d.moved) return;
+    this._crabSup = true; setTimeout(() => { this._crabSup = false; }, 80);
+    this.setState({ hf_drag: false, hf_ride: true });
+    if (this._p >= 0.985) this.hfLand(); else if (d.was) this.hfPlay(); else this.hfPlaceCrab();
+  }
+  hfCrabClick() {
+    if (this._crabSup) { this._crabSup = false; return; }
+    const m = this.state.hf_mode;
+    if (m === 'rest') { this.setState({ hf_say: true }); clearTimeout(this._sayT); this._sayT = setTimeout(() => this.setState({ hf_say: false }), 1600); }
+    else if (m === 'play') this.hfPause(); else this.hfPlay();
+  }
+  hfCrabKey(e) {
+    if (this.state.hf_mode === 'rest') return;
+    const v = this.hfVid(), now = v ? v.currentTime : this.state.hf_t;
+    let tt = null;
+    if (e.key === 'ArrowRight' || e.key === 'ArrowUp') tt = now + 5; else if (e.key === 'ArrowLeft' || e.key === 'ArrowDown') tt = now - 5; else if (e.key === 'Home') tt = 0; else if (e.key === 'End') { e.preventDefault(); this.hfLand(); return; }
+    if (tt === null) return;
+    e.preventDefault(); this.hfSeekTo(tt / this.DUR);
+  }
+
+  /* ---------- the question mark: trace it to hear how the film begins ---------- */
+  hfQProj(x, y) {
+    const C = this.qC; let best = 1e9, s = 0;
+    for (let k = 1; k < C.length; k++) {
+      const ax = C[k - 1][0], ay = C[k - 1][1], bx = C[k][0], by = C[k][1], vx = bx - ax, vy = by - ay, L = vx * vx + vy * vy || 1;
+      const u = Math.max(0, Math.min(1, ((x - ax) * vx + (y - ay) * vy) / L)), px = ax + u * vx, py = ay + u * vy, d = Math.hypot(x - px, y - py);
+      if (d < best) { best = d; s = (this.qAcc[k - 1] + u * Math.sqrt(L)) / this.qLen; }
+    }
+    return s;
+  }
+  hfCancelAuto() {
+    (this._autoT || []).forEach((x) => clearTimeout(x)); this._autoT = [];
+    if (this.state.hf_qAuto) this.setState({ hf_qAuto: false });
+  }
+  hfAutoTrace() {
+    const s = this.state, svg = document.getElementById('q-svg');
+    if (s.hf_mode !== 'rest' || s.hf_qTrace || s.hf_qAuto || s.hf_qGo || s.still || document.hidden || !svg || !svg.getBoundingClientRect().width) return;
+    this.setState({ hf_qAuto: true, hf_qCapI: 0 }, () => requestAnimationFrame(() => svg.style.setProperty('--qp', '1.04')));
+    this._autoT = [];
+    for (let i = 1; i <= 5; i++) this._autoT.push(setTimeout(() => this.setState({ hf_qCapI: i }), i * 800));
+    this._autoT.push(setTimeout(() => this.setState({ hf_qCapI: 6, hf_qAt: true }), 4800));
+    this._autoT.push(setTimeout(() => { svg.style.setProperty('--qp', '0'); this.setState({ hf_qAuto: false, hf_qAt: false, hf_qCapI: -1 }); }, 7800));
+  }
+  hfQMove(e) {
+    if (this.state.hf_mode !== 'rest' || this.state.hf_qGo) return;
+    if (e.pointerType !== 'mouse' && !this._qd) return;
+    const svg = document.getElementById('q-svg'); if (!svg) return;
+    if (this._qd && Math.hypot(e.clientX - this._qd.x, e.clientY - this._qd.y) > 10) this._qd.moved = true;
+    const m = svg.getScreenCTM(); if (!m) return;
+    const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY;
+    const q = pt.matrixTransform(m.inverse());
+    if (this.state.hf_qAuto) this.hfCancelAuto();
+    const at = Math.hypot(q.x - 100, q.y - 248) < 30, qp = at ? 1.04 : this.hfQProj(q.x, q.y);
+    svg.style.setProperty('--qp', qp.toFixed(3));
+    const i = at ? 6 : qp < 0.02 ? -1 : Math.min(5, Math.floor(qp * 6));
+    if (!this.state.hf_qTrace || i !== this.state.hf_qCapI || at !== this.state.hf_qAt) this.setState({ hf_qTrace: true, hf_qCapI: i, hf_qAt: at });
+  }
+  hfQLeave() {
+    if (this.state.hf_qGo) return;
+    const svg = document.getElementById('q-svg'); if (svg) svg.style.setProperty('--qp', '0');
+    if (this.state.hf_qTrace) this.setState({ hf_qTrace: false, hf_qCapI: -1, hf_qAt: false });
+  }
+
+  heroVals(s) {
+    const D = this.DUR, on = s.hf_mode !== 'rest', live = on || s.hf_fin, t = live ? s.hf_t : D;
+    const fmt = (x) => { x = Math.max(0, Math.floor(x)); return Math.floor(x / 60) + ':' + String(x % 60).padStart(2, '0'); };
+    let ci = 0; this.chapters.forEach((c, i) => { if (t >= c[0]) ci = i; });
+    const ticks = this.chapters.map((c, i) => {
+      const f = c[0] / D;
+      return {
+        x: (f * 100).toFixed(2) + '%',
+        cls: (t >= c[0] ? 'past ' : '') + (on && i === ci ? 'cur ' : '') + (f < 0.14 ? 'l' : f > 0.8 ? 'r' : ''),
+        time: fmt(c[0]), line: c[1], aria: (c[0] >= 51 ? 'Skip to the end: ' : 'Play the film from ' + fmt(c[0]) + ': ') + c[1],
+        go: () => { if (c[0] >= 51) this.hfLand(); else this.hfPlay(c[0]); }
+      };
+    });
+    return {
+      heroCls: 'hero' + (on ? ' on' : '') + (s.hf_land ? ' land' : '') + (s.hf_fin ? ' fin' : '') + (s.hf_ride ? ' ride' : '') + (s.hf_drag ? ' drag' : ''),
+      qCls: [s.hf_qGo ? 'go' : '', s.hf_qTrace ? 'trace' : '', s.hf_qAuto ? 'auto' : '', s.hf_qAt ? 'at' : ''].join(' '),
+      qDots: this.qDots,
+      qPlay: () => this.hfQPlay(),
+      qClick: () => { const d = this._qd; this._qd = null; if (d && d.moved) return; this.hfQPlay(); },
+      qDown: (e) => { this._qd = { x: e.clientX, y: e.clientY, moved: false }; if (e.pointerType !== 'mouse') this.hfQMove(e); },
+      qMove: (e) => this.hfQMove(e),
+      qLeave: () => this.hfQLeave(),
+      qCap: s.hf_qCapI < 0 ? (s.hf_coarse ? 'Trace it with a finger, or tap to play.' : 'Trace the question. Click to play.') : this.premise[s.hf_qCapI],
+      qCapCls: s.hf_qCapI >= 0 ? 'lit' : '',
+      hfOn: on,
+      filmSrc: s.hf_fk === 't' ? './media/one-dot-9x16.mp4' : './media/one-dot.mp4',
+      filmEnded: () => this.hfLand(),
+      filmTime: (e) => { if (this.state.hf_mode !== 'rest') this.setState({ hf_t: e.target.currentTime }); },
+      pbtn: () => { if (this.state.hf_mode === 'play') this.hfPause(); else this.hfPlay(); },
+      pauseWord: s.hf_mode === 'play' ? 'Pause' : 'Resume',
+      muteWord: s.hf_muted ? 'Sound on' : 'Mute',
+      mutedStr: s.hf_muted ? 'true' : 'false',
+      toggleMute: () => { const m = !this.state.hf_muted, v = this.hfVid(); if (v) v.muted = m; this.setState({ hf_muted: m }); },
+      toEnd: () => this.hfLand(),
+      hudMid: live ? this.chapters[ci][1] : 'Hover the line to read the film, click to jump in',
+      crabMode: live ? (s.hf_drag ? 'carry' : s.hf_mode === 'pause' ? 'wait' : 'ride') : null,
+      hf_crabDir: s.hf_crabDir < 0 ? '-1' : '1',
+      trkDown: (e) => this.hfTrkDown(e),
+      cueCls: s.hf_scrolled ? 'gone' : '',
+      tc: live ? fmt(t) + ' / ' + fmt(D) : 'Film · ' + fmt(D),
+      ticks: ticks,
+      crabXCls: s.hf_crabReady ? 'placed' : '',
+      crabCls: (s.hf_say || s.hf_drag || s.hf_hint ? 'say ' : '') + (s.hf_drag ? 'drag' : ''),
+      crabPaused: s.still ? '' : null,
+      bubText: s.hf_drag ? fmt(t) : s.hf_hint ? 'drag me' : 'hi!',
+      crabLabel: on ? 'The crab is the playhead. Drag it along the line to move through the film, tap to pause, or use the arrow keys.' : 'A tiny pixel crab building on the headline. Click to say hi.',
+      crabDown: (e) => this.hfCrabDown(e), crabMove: (e) => this.hfCrabMove(e), crabUp: (e) => this.hfCrabUp(e),
+      crabClick: () => this.hfCrabClick(), crabKey: (e) => this.hfCrabKey(e),
+    };
   }
 
   kvData() { return CV_DATA; }
@@ -4913,8 +5592,12 @@ void main(){
     const card = (id, k) => ({ label: 'Open the case file', fn: () => this.jump(id, k) });
     const goWork = { label: 'Show me the work', fn: () => this.jump('work') };
     const reach = { label: 'Reach out to Pranav', fn: () => { this.sfx('horn'); window.location.href = 'mailto:mpranav991@gmail.com'; } };
-    if (has(/film|video|one dot|question mark|built for|zoom|powers of ten|altitude/)) return { text: "A question mark made of dots sits beside the headline. Wake it and the blue dot blinks. Click, and the dots fold into that dot, which opens a 57 second film: who it was built for.", go: { label: 'Show me', fn: () => { this.jump('top'); setTimeout(() => this.fvWake(true, false, true), 900); setTimeout(() => this.fvWake(false), 5600); } } };
+    if (has(/film|video|one dot|question mark|built for|zoom|powers of ten|altitude/)) return { text: "A question mark made of dots sits beside the headline. Trace it to hear how the film begins, or click it: the film plays right here, with the crab as its playhead.", go: { label: 'Show me', fn: () => { this.jump('top'); setTimeout(() => this.hfAutoTrace(), 900); } } };
     if (has(/^\s*(hi|hey|hello|yo|hola)\b/)) return { text: 'Hi. Ask me about the case files, his path, or how he thinks. Or poke my eyes. Your call.' };
+    if (has(/film|video|one problem|who was it built|average person|bell curve|question mark|crab|timeline|scrub/)) return { text: "The film at the top runs 57 seconds and asks one thing: who was it built for? A crowd of average people, and one dot that does not fit. Press the question mark to play it, pause or skip to the end, or drag the ruler to scrub. The crab walks the timeline as it plays. Each case file also has a screen recording: tap it and it opens larger, tap again or press Escape to close. I step aside while any video plays.", go: { label: 'Play the film', fn: () => { this.jump('top'); setTimeout(() => { try { this.hfPlay(0); } catch (e) {} }, 700); } } };
+    if (has(/real numbers|vault|sealed|\bnda\b|confidential|stay in the building/)) return { text: "Some numbers stay in the building. The See the real numbers button on a case file opens a short note on why they are sealed. What can be said in public is already on the page.", go: { label: 'See the real numbers', fn: () => this.vtOpen('es') } };
+    if (has(/round|corner|radius|circle|profile pic|\bdp\b|avatar|shape/)) return { text: "House rule: round is for faces. Profile pictures are circles, and nothing else is. Cards, panels and illustrations share one soft corner.", go: { label: 'Read the beliefs', fn: () => this.jump('beliefs') } };
+    if (has(/pick|which belief|tab|illustration|play the belief/) && has(/belie|illustration|tab/)) return { text: "Pick any of the four beliefs and its illustration plays beside it. Number one asks you to find the problem behind the problem. Try it, the first one lets you watch a request change shape.", go: { label: 'Read the beliefs', fn: () => this.jump('beliefs') } };
     if (has(/design with ai|working model|thought leader|method|ai amplifies|you ask|fifth belief|in the making|\bprocess\b/)) return { text: "It's his fifth belief, still in the making: Design with AI. You ask, AI amplifies, you decide. Fourteen steps in four phases, scaled to the project, whether it's a big new bet, an improvement or a small fix. AI widens the options; the designer narrows them. Three decisions stay human: sign the brief, choose one to three directions, make the ship call. It's tool agnostic, written for designers working inside big orgs.", go: { label: 'See the fifth belief', fn: () => this.jump('dwa') } };
     if (has(/automate|orchestrat|judgment|judgement|\bagent/)) return { text: "His rule for AI: automate the orchestration, protect the judgment. In general terms, let the system do the legwork and keep people in charge of the decisions that matter. It shapes how he works with product and engineering partners on AI experiences. Reach out to Pranav. He can tell you the measured details that are safe to share.", go: reach };
     if (has(/impact|number|metric|result|revenue|dollar|\$|worth|kpi|roi/)) return { text: "Most of the scoreboard lives inside Amazon and Intuit and stays there on purpose. What is published on this page: Fresh cashback utilisation went from 40% to 80%, and his own studio, Beatnik, grew client revenue by $2.1M+ across strategy work for 10+ CXOs. Reach out to Pranav. He can tell you the measured details that are safe to share.", go: reach };
@@ -4942,7 +5625,7 @@ void main(){
   }
   ask(q) {
     if (this.state.nonav) this.comfortSet({ nonav: false });
-    q = (q || '').trim(); if (!q || this._busy) return;
+    q = (q || '').trim(); if (!q || this._busy || this._nvq) return;
     this._busy = true; this.sfx('pop');
     const r = this.reply(q);
     this.setState((p) => ({ mode: 'chat', peek: false, toast: '', toastT: '', msgs: p.msgs.concat([{ u: true, text: q }, { u: false, typing: true, text: '' }]), input: '', mood: 'think' }));
@@ -4955,7 +5638,7 @@ void main(){
     }, 850);
   }
   scrollLog() { setTimeout(() => { const el = document.getElementById('nv-log'); if (el) el.scrollTop = el.scrollHeight; }, 40); }
-  openChat() { if (this.state.nonav) this.comfortSet({ nonav: false }); clearTimeout(this._tt); this.setState({ mode: 'chat', peek: false, toast: '', toastT: '', hover: null }); this.sfx('boing'); setTimeout(() => { const i = document.getElementById('nv-q'); if (i && this.fine) i.focus(); }, 450); }
+  openChat() { if (this._nvq) return; if (this.state.nonav) this.comfortSet({ nonav: false }); clearTimeout(this._tt); this.setState({ mode: 'chat', peek: false, toast: '', toastT: '', hover: null }); this.sfx('boing'); setTimeout(() => { const i = document.getElementById('nv-q'); if (i && this.fine) i.focus(); }, 450); }
   closeChat() { this.setState({ mode: 'idle', peek: false, typing: false }); }
 
   copyText(text, okMsg) {
@@ -5017,6 +5700,8 @@ void main(){
       btCls: s.boot === 'on' ? '' : s.boot === 'shrink' ? 'shrink' : 'gone',
       skipBoot: () => { if (this.state.boot === 'on') { this.unlocked = true; this._force = true; this.setState({ sound: true }); this.actx(); this._force = false; this.shrinkBoot(); } },
       haCls: s.shown < s.say.length || isTour ? 'talk' : '',
+      bkS0: s.bkSel === 0 ? 'true' : 'false', bkI0: s.bkSel === 0 ? '0' : '-1', bkC0: s.bkSel === 0 ? 'on' : '', bkH0: s.bkSel === 0 ? 'false' : 'true', bkS1: s.bkSel === 1 ? 'true' : 'false', bkI1: s.bkSel === 1 ? '0' : '-1', bkC1: s.bkSel === 1 ? 'on' : '', bkH1: s.bkSel === 1 ? 'false' : 'true', bkS2: s.bkSel === 2 ? 'true' : 'false', bkI2: s.bkSel === 2 ? '0' : '-1', bkC2: s.bkSel === 2 ? 'on' : '', bkH2: s.bkSel === 2 ? 'false' : 'true', bkS3: s.bkSel === 3 ? 'true' : 'false', bkI3: s.bkSel === 3 ? '0' : '-1', bkC3: s.bkSel === 3 ? 'on' : '', bkH3: s.bkSel === 3 ? 'false' : 'true',
+      ...this.heroVals(s),
       govCls: s.grid ? 'on' : '', gridStr: s.grid ? 'true' : 'false',
       toggleGrid: () => { const on = !this.state.grid; this.setState({ grid: on }); this.sfx(on ? 'snap' : 'coinback'); if (on) this.toast('12 columns, 24px gutters', 'Grid'); },
       sndStr: s.sound ? 'true' : 'false', sndTip: s.sound ? 'Sound on' : 'Sound off', sndWord: s.sound ? 'Sound on' : 'Muted',
@@ -5122,6 +5807,8 @@ void main(){
       pgxBack: (e) => { if (e && e.target && e.target.id === 'pgx') this.pgxClose(); },
       pgxKey: (e) => { if (e && e.key === 'Enter') { e.preventDefault(); this.pgxGo(); } },
       cgvOpen: (e) => { const c = e && e.currentTarget; if (c) this.cgvExpand(c); },
+      bkTab: (e) => { const c = e && e.currentTarget; if (c) this.bkPick(parseInt(c.getAttribute('data-i'), 10) || 0); },
+      bkKey: (e) => this.bkKey(e),
       cgOpen: (e) => { const c = e && e.currentTarget; if (c) this.kvOpen(parseInt(c.getAttribute('data-i'), 10) || 0, c); },
       kvClose: () => this.kvClose(), kvPrev: () => this.kvGo(-1), kvNext: () => this.kvGo(1),
       kvBack: (e) => { if (e && e.target && e.target.id === 'cvw') this.kvClose(); },
@@ -5203,7 +5890,7 @@ void main(){
       cfPrev: () => { const g = document.getElementById('cf-grid'); if (g) g.scrollBy({ left: -g.clientWidth * 0.86, behavior: this.reduce ? 'auto' : 'smooth' }); },
       cfNext: () => { const g = document.getElementById('cf-grid'); if (g) g.scrollBy({ left: g.clientWidth * 0.86, behavior: this.reduce ? 'auto' : 'smooth' }); },
       // the island
-      nvCls: width + (s.boot !== 'off' ? ' booting' : ''),
+      nvCls: width + (s.boot !== 'off' ? ' booting' : '') + (s.nvq && s.mode !== 'tour' ? ' quiet' : ''),
       scrimCls: isTour ? 'on' : '', dimCls: isChat || s.mode === 'outro' ? 'on' : '',
       mood: s.mood, faceLabel: isChat ? 'Nav is listening' : isTourAny && s.min ? 'Resume the tour' : 'Open Nav, Pranav’s guide',
       expandedStr: isPeek || isChat || isTour ? 'true' : 'false',
@@ -5213,13 +5900,14 @@ void main(){
       suggestion: sugg[s.sec] || 'Ask me anything.',
       sayText: s.say.slice(0, s.shown), caret: s.shown < s.say.length ? 'c' : '',
       faceClick: () => {
-        const st = this.state, now = performance.now(); this.lastAct = now;
+        const st = this.state, now = performance.now(); this.lastAct = now; if (this._nvq && st.mode !== 'tour') return;
         this._pokes = now - (this._lastPoke || 0) < 900 ? (this._pokes || 0) + 1 : 1; this._lastPoke = now;
         if (this._pokes >= 3 && st.mode === 'idle') { this._pokes = 0; this.sfx('bonk'); this.react('angry', 2200); setTimeout(() => this.meme('bruh', 0.55, 0.75), 220); this.toast("Stop poking me. I'm literally a pill.", 'Nav'); return; }
         if (st.mode === 'tour' && st.min) { this.setState({ min: false, paused: false }); this.scrollToEl(this.stepEl(this.steps[st.step]), false); return; }
         this.sfx('pop'); if (st.mode === 'idle') this.setState({ peek: !st.peek, toast: '', toastT: '' });
       },
       peekOn: () => {
+        if (this._nvq && this.state.mode !== 'tour') return;
         this.lastAct = performance.now(); this.setState({ islHover: true });
         if (this.state.toast) { clearTimeout(this._tt); this.setState({ toast: '', toastT: '' }); }
         if (this.state.mode === 'tour' && this.state.min) this.setState({ min: false });
@@ -5259,7 +5947,7 @@ void main(){
   <div class="cur" id="cur" aria-hidden="true"><i class="ch l"></i><i class="ch r"></i><i class="cn" style="font-size: 18px"></i><span class="cp" data-k=""><svg class="i i-open" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"></path></svg><svg class="i i-flip" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 6a5 5 0 0 1 9-1.5M13 10a5 5 0 0 1-9 1.5M12 2v3h-3M4 14v-3h3"></path></svg><svg class="i i-ask" viewBox="0 0 16 16" aria-hidden="true"><path d="M3 4h10v7H8l-3 3v-3H3z"></path></svg><svg class="i i-copy" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 5h8v8H5zM3 11V3h8"></path></svg><svg class="i i-zoom" viewBox="0 0 16 16" aria-hidden="true"><path d="M7 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM10 10l4 4M7 5v4M5 7h4"></path></svg><svg class="i i-drag" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2v12M2 8h12M8 2l-2 2M8 2l2 2M8 14l-2-2M8 14l2-2M2 8l2-2M2 8l2 2M14 8l-2-2M14 8l-2 2"></path></svg><svg class="i i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3l8 5-8 5z"></path></svg><svg class="i i-expand" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"></path></svg><svg class="i i-mail" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12v8H2zM2 5l6 4 6-4"></path></svg><svg class="i i-eye" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8s2.5-4 6-4 6 4 6 4-2.5 4-6 4-6-4-6-4zM8 6.5a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3z"></path></svg><svg class="i i-block" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 2a6 6 0 1 0 0 12A6 6 0 0 0 8 2zM4 4l8 8"></path></svg><b></b></span></div>
   <div class="ha {{haCls}}" id="ha" aria-hidden="true"><i class="gw"></i><i class="rp"></i><i class="rp"></i><i class="rp"></i></div>
 
-  <div class="gov {{govCls}}" aria-hidden="true"><div class="gov-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="gov-tag">12 columns · 24 gutter · 1360 max</span></div>
+  <div class="gov {{govCls}}" aria-hidden="true"><div class="gov-in"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="gov-tag">12 columns · 24 gutter · 1360 max · round is for faces</span></div>
 
   <div class="bt {{btCls}}" id="bt" onClick="{{skipBoot}}" aria-hidden="true">
     <div class="bt-c">
@@ -5299,38 +5987,70 @@ void main(){
     <!-- ================= HERO ================= -->
     <section class="hx" id="top" aria-label="Introduction">
       <canvas id="hx-space" aria-hidden="true"></canvas>
-      <div class="hx-in">
-        <div class="hx-spec" id="hx-spec">
-          <button class="tag" style="left:0;top:0" onClick="{{copyToken}}" aria-label="Copy the page colour, #F8F9FA" data-cur="copy"><i class="sw" aria-hidden="true"></i>#F8F9FA · surface</button>
-          <span class="ld" style="left:30px;top:30px;height:22px" aria-hidden="true"></span>
-          <h1 class="hx-h1 rv">
+      <div class="{{heroCls}}" id="hero">
+        <div class="hx-area">
+        <div class="film-wrap" id="screen">
+          <video class="film" id="film" src="{{filmSrc}}" playsinline="" preload="metadata" aria-label="The film: Who was it built for? 57 seconds." onEnded="{{filmEnded}}" onTimeUpdate="{{filmTime}}"></video>
+        </div>
+          <div class="hx-in">
+            <div class="hx-spec" id="hx-spec">
+              <button class="tag" style="left:0;top:0" onClick="{{copyToken}}" aria-label="Copy the page colour, #F8F9FA" data-cur="copy"><i class="sw" aria-hidden="true"></i>#F8F9FA · surface</button>
+              <span class="ld" style="left:30px;top:30px;height:22px" aria-hidden="true"></span>
+              <h1 class="hx-h1 rv" id="hx-h1">
             <span class="hx-ln" id="hx-l1"><i class="xg a" aria-hidden="true"></i><i class="xg b" aria-hidden="true"></i><span class="hx-nm {{nmCls}}" id="hx-nm" role="button" tabindex="0" aria-label="{{nmLabel}}" onMouseEnter="{{nmEnter}}" onMouseLeave="{{nmLeave}}" onClick="{{nmTap}}" onKeyDown="{{nmKey}}"><span class="nm-a {{nmA}}" id="nm-a" aria-hidden="true"><i>M</i><i>.</i><i>P</i><i>r</i><i>a</i><i>n</i><i>a</i><i>v</i></span><span class="nm-p {{nmP0}}" id="nm-p0" aria-hidden="true"><sc-for list="{{nmL0}}" as="l" hint-placeholder-count="11"><i>{{l.ch}}</i></sc-for></span><span class="nm-p {{nmP1}}" id="nm-p1" aria-hidden="true"><sc-for list="{{nmL1}}" as="l" hint-placeholder-count="11"><i>{{l.ch}}</i></sc-for></span></span></span>
             <span class="hx-ln" id="hx-l2">designs <span class="hx-sel" id="hx-sel"><i class="k a" aria-hidden="true"></i><i class="k b" aria-hidden="true"></i><i class="k c" aria-hidden="true"></i><i class="k d" aria-hidden="true"></i>AI and systems<span class="hx-dim" aria-hidden="true"><span class="tag" id="hx-dim">696 × 91</span></span></span></span>
-            <span class="hx-ln hx-l3" id="hx-l3">that feel <span class="srf hl keep" data-hl="obvious">obvious.</span></span>
+            <span class="hx-ln hx-l3" id="hx-l3">that feel <span class="srf hl keep" data-hl="obvious">obvious<span class="dotw">.<button class="dot-hit" type="button" tabindex="-1" aria-hidden="true" onClick="{{qPlay}}"></button></span></span></span>
           </h1>
-          <p class="hx-lede rv d1">Screens are the last mile. I design what decides them: the model, the data, the rules, the handoffs.</p>
-          <div class="hx-gap rv d1" aria-hidden="true"><i></i><span>32</span></div>
-          <div class="hx-cta rv d2">
+              <p class="hx-lede rv d1">Screens are the last mile. I design what decides them: the model, the data, the rules, the handoffs.</p>
+              <div class="hx-gap rv d1" aria-hidden="true"><i></i><span>32</span></div>
+              <div class="hx-cta rv d2">
             <button class="btn-p" onClick="{{tourStart}}" data-cur="play"><span class="pl" aria-hidden="true"><svg viewBox="0 0 10 10"><path d="M1 0.6 9.4 5 1 9.4z" fill="currentColor"></path></svg></span>Take the tour<span class="du" aria-hidden="true">1:00</span></button>
             <a class="lnk" href="#work">or go straight to the work <span class="ar" aria-hidden="true">→</span></a>
           </div>
-          <button id="sp" type="button" aria-label="A tiny pixel crab building things. Click to say hi." onClick="{{spriteHi}}">
-            <span class="bub" id="sp-bub" aria-hidden="true">hi!</span>
-            <crab-builder crop="300 110 1560 940"></crab-builder>
-          </button>
+            </div>
+          <div class="q {{qCls}}">
+            <button class="q-art" type="button" tabindex="-1" aria-hidden="true" onClick="{{qClick}}" onPointerDown="{{qDown}}" onPointerMove="{{qMove}}" onPointerLeave="{{qLeave}}" onPointerCancel="{{qLeave}}">
+              <svg viewBox="10 0 180 266" id="q-svg">
+                <sc-for list="{{qDots}}" as="d" hint-placeholder-count="40"><g class="qd" style="--dx: {{d.dx}}; --dy: {{d.dy}}; --dd: {{d.dd}}"><g class="qf" style="--dl: {{d.dl}}"><circle class="qb" cx="{{d.x}}" cy="{{d.y}}" r="5.4"></circle><circle class="qi" cx="{{d.x}}" cy="{{d.y}}" r="5.4" style="--s: {{d.s}}"></circle></g></g></sc-for>
+                <circle class="q-ring" cx="100" cy="248" r="12.4"></circle>
+                <circle class="q-ring b" cx="100" cy="248" r="12.4"></circle>
+                <circle class="q-dot" cx="100" cy="248" r="12.4"></circle>
+              </svg>
+            </button>
+            <div class="q-side">
+              <p class="q-cap {{qCapCls}}" aria-live="polite">{{qCap}}</p>
+              <button class="q-pill" type="button" onClick="{{qClick}}" aria-label="Play the film, Who was it built for? 57 seconds"><span class="q-ln">Who was it built for?</span><span class="q-pl" aria-hidden="true"><i class="q-ic"></i>Play · 57s</span></button>
+            </div>
+          </div>
+          </div>
         </div>
-
-        <div class="fv rv d2" id="fv">
-          <button class="fv-btn" id="fv-btn" type="button" aria-label="Play the film, who was it built for. 57 seconds." aria-haspopup="dialog" onMouseEnter="{{fvEnter}}" onMouseLeave="{{fvLeave}}" onMouseMove="{{fvMove}}" onFocus="{{fvEnter}}" onBlur="{{fvLeave}}" onClick="{{fvClick}}" data-cur="play">
-            <canvas class="fv-cv" id="fv-cv" aria-hidden="true"></canvas>
-            <video class="fv-pv" id="fv-pv" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
-            <span class="fv-ln">Who was it built for?</span>
-            <span class="fv-pl" aria-hidden="true"><i class="fv-ic"></i>Play · 57s</span>
-          </button>
+      <div class="ruler">
+        <div class="lane" aria-hidden="true"></div>
+        <div class="trk" id="trk">
+          <i class="fill" aria-hidden="true"></i>
+          <i class="trk-hit" aria-hidden="true" onPointerDown="{{trkDown}}" onPointerMove="{{crabMove}}" onPointerUp="{{crabUp}}" onPointerCancel="{{crabUp}}"></i>
+          <sc-for list="{{ticks}}" as="c" hint-placeholder-count="15">
+            <button class="tk {{c.cls}}" type="button" style="left: {{c.x}}" aria-label="{{c.aria}}" onClick="{{c.go}}"><i aria-hidden="true"></i><span class="tip" aria-hidden="true"><em>{{c.time}}</em>{{c.line}}</span></button>
+          </sc-for>
         </div>
+        <div class="hud-row">
+          <p class="hud"><i class="live" aria-hidden="true"></i>Nav online</p>
+          <p class="hud mid" aria-live="polite">{{hudMid}}</p>
+          <div class="hud-r">
+            <sc-if value="{{hfOn}}" hint-placeholder-val="{{false}}">
+              <button class="tb" type="button" onClick="{{pbtn}}">{{pauseWord}}</button>
+              <button class="tb" type="button" onClick="{{toggleMute}}" aria-pressed="{{mutedStr}}">{{muteWord}}</button>
+              <button class="tb pri" type="button" onClick="{{toEnd}}">Skip<span class="tbl"> to the end</span></button>
+            </sc-if>
+            <p class="hud" style="padding-left: 8px">{{tc}}</p>
+          </div>
+        </div>
+        <a class="sc-cue {{cueCls}}" href="#work" aria-label="Scroll down to the work"><span class="sc-t" aria-hidden="true">Scroll</span><span class="sc-line" aria-hidden="true"></span></a>
       </div>
-      <p class="hud l" aria-hidden="true"><i class="live"></i>Nav online</p>
-      <p class="hud r" aria-hidden="true"><span id="hud-xy">x 0   y 0</span><i class="sc"></i></p>
+      <div class="crab-x {{crabXCls}}" id="crab-x"><div class="crab-y">
+        <button class="crab {{crabCls}}" type="button" aria-label="{{crabLabel}}" onClick="{{crabClick}}" onKeyDown="{{crabKey}}" onPointerDown="{{crabDown}}" onPointerMove="{{crabMove}}" onPointerUp="{{crabUp}}" onPointerCancel="{{crabUp}}"><span class="bub" aria-hidden="true">{{bubText}}</span><crab-builder crop="300 110 1560 940" paused="{{crabPaused}}" mode="{{crabMode}}" dir="{{crabDir}}"></crab-builder></button>
+      </div></div>
+      </div>
     </section>
 
     <!-- ================= WORK ================= -->
@@ -5342,7 +6062,7 @@ void main(){
       <div class="cs" id="cs">
       <div class="cg" id="cs-stage">
         <div class="cg-c cf-es big rv d1" id="cs-p0" data-i="0">
-          <img class="cg-img" alt="" hidden>
+          <img class="cg-img" alt="" hidden="">
           <button class="cg-hit" type="button" data-i="0" aria-haspopup="dialog" aria-label="Read the story: Enterprise Suite" onClick="{{cgOpen}}" data-cur="open"></button>
           <div class="cg-main">
             <span class="cg-top"><i class="cf-logo" aria-hidden="true"></i><em>01 / 04</em></span>
@@ -5352,11 +6072,11 @@ void main(){
             <span class="cg-ft"><button class="vb cs-nbtn" id="nb0" type="button" onClick="{{numEs}}" data-cur="numbers" aria-label="See the real numbers"><canvas class="vb-c" id="nb-c0" aria-hidden="true"></canvas><span class="vb-t">See the real numbers</span><canvas class="vb-g" id="nb-g0" aria-hidden="true"></canvas></button><button class="cg-go" type="button" data-gate="es" onClick="{{pgxOpen}}" aria-haspopup="dialog" data-cur="open">Open the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></button></span>
           </div>
           <div class="cg-media">
-            <div class="cg-vid es wide" id="cg-v0" data-i="0" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/ies-case-poster.jpg" data-src="./media/ies-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
+            <div class="cg-vid es wide" id="cg-v0" data-i="0" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted="" playsinline="" loop="" preload="none" poster="./media/ies-case-poster.jpg" data-src="./media/ies-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
         <div class="cg-c cf-sa big rv d2" id="cs-p2" data-i="2">
-          <img class="cg-img" alt="" hidden>
+          <img class="cg-img" alt="" hidden="">
           <button class="cg-hit" type="button" data-i="2" aria-haspopup="dialog" aria-label="Read the story: Super App" onClick="{{cgOpen}}" data-cur="open"></button>
           <div class="cg-main">
             <span class="cg-top"><i class="cf-logo" aria-hidden="true"></i><em>02 / 04</em></span>
@@ -5366,21 +6086,21 @@ void main(){
             <span class="cg-ft"><button class="vb cs-nbtn" id="nb2" type="button" onClick="{{numSa}}" data-cur="numbers" aria-label="See the real numbers"><canvas class="vb-c" id="nb-c2" aria-hidden="true"></canvas><span class="vb-t">See the real numbers</span><canvas class="vb-g" id="nb-g2" aria-hidden="true"></canvas></button><button class="cg-go" type="button" data-gate="sa" onClick="{{pgxOpen}}" aria-haspopup="dialog" data-cur="open">Open the case <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="10" height="7" rx="2"></rect><path d="M5.5 7V5a2.5 2.5 0 0 1 5 0v2"></path></svg></button></span>
           </div>
           <div class="cg-media">
-            <div class="cg-vid sa wide" id="cg-v2" data-i="2" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted playsinline loop preload="none" poster="./media/amazon-case-poster.jpg" data-src="./media/amazon-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
+            <div class="cg-vid sa wide" id="cg-v2" data-i="2" role="button" tabindex="0" aria-label="Play the video larger" onClick="{{cgvOpen}}" data-cur="open"><video class="cg-vv" muted="" playsinline="" loop="" preload="none" poster="./media/amazon-case-poster.jpg" data-src="./media/amazon-case.mp4" aria-hidden="true" tabindex="-1"></video></div>
           </div>
         </div>
         <div class="cg-row small">
         <div class="cg-c cf-bs sm rv d1" id="cs-p1" data-i="1">
-          <img class="cg-img" alt="" hidden>
-          <button class="cg-hit" type="button" data-i="1" aria-haspopup="dialog" aria-label="Read the story: Bills & Subscriptions" onClick="{{cgOpen}}" data-cur="open"></button>
+          <img class="cg-img" alt="" hidden="">
+          <button class="cg-hit" type="button" data-i="1" aria-haspopup="dialog" aria-label="Read the story: Bills &amp; Subscriptions" onClick="{{cgOpen}}" data-cur="open"></button>
           <span class="cg-top"><i class="cf-logo" aria-hidden="true"></i><em>03 / 04</em></span>
           <span class="cg-fig"><span class="hl" data-hl="bs">4 questions</span></span>
           <span class="cg-th">Billing is where trust is earned or lost. The team set out to make the page explain itself.</span>
-          <span class="cg-meta">Intuit · Bills & Subscriptions<br>Staff Product Designer · FY26</span>
+          <span class="cg-meta">Intuit · Bills &amp; Subscriptions<br>Staff Product Designer · FY26</span>
           <span class="cg-ft"><button class="vb cs-nbtn" id="nb1" type="button" onClick="{{numBs}}" data-cur="numbers" aria-label="See the real numbers"><canvas class="vb-c" id="nb-c1" aria-hidden="true"></canvas><span class="vb-t">See the real numbers</span><canvas class="vb-g" id="nb-g1" aria-hidden="true"></canvas></button></span>
         </div>
         <div class="cg-c cf-fr sm rv d2" id="cs-p3" data-i="3">
-          <img class="cg-img" alt="" hidden>
+          <img class="cg-img" alt="" hidden="">
           <button class="cg-hit" type="button" data-i="3" aria-haspopup="dialog" aria-label="Read the story: Fresh" onClick="{{cgOpen}}" data-cur="open"></button>
           <span class="cg-top"><i class="cf-logo" aria-hidden="true"></i><em>04 / 04</em></span>
           <span class="cg-fig"><span class="hl" data-hl="fr">40→80%</span></span>
@@ -5417,40 +6137,37 @@ void main(){
     </section>
 
     <!-- ================= BELIEFS ================= -->
-    <section class="sec" id="beliefs" aria-labelledby="beliefs-h">
+    <section class="sec bk" id="beliefs" aria-labelledby="beliefs-h">
       <div class="sec-hd">
         <div><p class="lbl rv">How I work</p><h2 class="h2 rv d1" id="beliefs-h">Four <span class="srf">beliefs.</span></h2></div>
-        <p class="sec-sub rv d2">Four beliefs, and a fifth in the making. Rule three is the one this page is built on: <span class="hl" data-hl="invisible">most of design is invisible.</span></p>
+        <p class="sec-sub rv d2">Pick one. Each has something to touch. Rule three is the one this page is built on: <span class="hl" data-hl="invisible">most of design is invisible.</span></p>
       </div>
       <div class="mo-row rv"><button class="mo-sw" role="switch" aria-checked="{{moStr}}" onClick="{{toggleMotion}}" data-cur="motion"><span>{{moCopy}}</span><span class="sw {{swMo}}" aria-hidden="true"><i></i></span></button></div>
-      <div class="hw">
-        <article class="hw-c hw-peel rv">
+      <div class="bk-tabs rv" role="tablist" aria-label="Four beliefs" onKeyDown="{{bkKey}}">
+        <button class="bk-tab" role="tab" id="bk-t0" aria-selected="{{bkS0}}" aria-controls="bk-p0" tabindex="{{bkI0}}" data-i="0" onClick="{{bkTab}}"><span class="n">01</span><span class="t">Find the problem behind the problem.</span></button>
+        <button class="bk-tab" role="tab" id="bk-t1" aria-selected="{{bkS1}}" aria-controls="bk-p1" tabindex="{{bkI1}}" data-i="1" onClick="{{bkTab}}"><span class="n">02</span><span class="t">The more that’s at stake, the more a person decides.</span></button>
+        <button class="bk-tab" role="tab" id="bk-t2" aria-selected="{{bkS2}}" aria-controls="bk-p2" tabindex="{{bkI2}}" data-i="2" onClick="{{bkTab}}"><span class="n">03</span><span class="t">Most of design is invisible.</span></button>
+        <button class="bk-tab" role="tab" id="bk-t3" aria-selected="{{bkS3}}" aria-controls="bk-p3" tabindex="{{bkI3}}" data-i="3" onClick="{{bkTab}}"><span class="n">04</span><span class="t">Design the infrastructure. The screens sit on top.</span></button>
+      </div>
+      <div class="bk-stage rv d1">
+        <article class="hw-c hw-peel bk-p {{bkC0}}" id="bk-p0" role="tabpanel" aria-labelledby="bk-t0" aria-hidden="{{bkH0}}">
           <div class="hw-vis"><div data-belief-play="01" id="xr"></div></div>
           <div class="hw-txt"><span class="hw-n">01</span><h3 class="hw-h">Find the problem behind the problem.</h3><p class="hw-p">Every request arrives dressed as a solution. Before I design anything, I take the costume off.</p></div>
         </article>
-        <article class="hw-c hw-ai rv">
+        <article class="hw-c hw-ai bk-p {{bkC1}}" id="bk-p1" role="tabpanel" aria-labelledby="bk-t1" aria-hidden="{{bkH1}}">
           <div class="hw-vis"><div data-belief-play="02" id="sk"></div></div>
           <div class="hw-txt"><span class="hw-n">02</span><h3 class="hw-h">The more that’s at stake, the more a person decides.</h3><p class="hw-p">Let AI carry the work when mistakes are cheap and easy to undo. As the stakes rise, hand the controls back. Either way, show what it did, and let people take it back.</p></div>
         </article>
-        <article class="hw-c hw-lab rv d1">
+        <article class="hw-c hw-lab bk-p {{bkC2}}" id="bk-p2" role="tabpanel" aria-labelledby="bk-t2" aria-hidden="{{bkH2}}">
           <div class="hw-vis iv-wrap"><div data-belief-play="03"></div></div>
           <div class="hw-txt"><span class="hw-n">03</span><h3 class="hw-h">Most of design is <span class="hl" data-hl="invisible2">invisible.</span></h3><p class="hw-p">People rarely notice a detail. They notice how it made them feel. I design for the part of the mind that decides before we do.</p></div>
         </article>
-        <article class="hw-c hw-sys rv d1">
+        <article class="hw-c hw-sys bk-p {{bkC3}}" id="bk-p3" role="tabpanel" aria-labelledby="bk-t3" aria-hidden="{{bkH3}}">
           <div class="hw-vis"><div data-belief-play="04"></div></div>
           <div class="hw-txt"><span class="hw-n">04</span><h3 class="hw-h">Design the infrastructure. The screens sit on top.</h3><p class="hw-p">Screens get redesigned every year or two. The names, rules, data and permissions underneath decide what any screen can do, and they outlast every redesign. That is where I spend the most care.</p><p class="hw-cred">A lens picked up from a friend from work.</p></div>
         </article>
-        <article class="hw-c hw-next rv" id="dwa">
-          <div class="hw-vis"><div data-belief-play="05"></div></div>
-          <div class="hw-txt">
-            <span class="hw-n">05<em>In the making</em></span>
-            <h3 class="hw-h">Design with AI.</h3>
-            <p class="hw-p">A working model for designing with AI inside big organisations. AI widens what’s possible. The designer narrows it. The decisions that matter stay human.</p>
-            <p class="dw-note">14 steps · sized for a big bet, an improvement or a small fix</p>
-            <a class="dw-go" href="https://claude.ai/code/artifact/b3c9175a-c774-4754-aad1-51c3183d3656" target="_blank" rel="noopener" data-cur="open">See the working model <span aria-hidden="true">→</span></a>
-          </div>
-        </article>
       </div>
+      <p class="bk-more rv"><span class="bk-mn">05</span><span class="bk-mt">In the making: <b>Design with AI.</b></span><a class="dw-go" href="https://claude.ai/code/artifact/b3c9175a-c774-4754-aad1-51c3183d3656" target="_blank" rel="noopener" data-cur="open">See the working model <span aria-hidden="true">→</span></a></p>
     </section>
 
     <!-- ================= NUMBERS ================= -->
@@ -5535,9 +6252,8 @@ void main(){
         <div><p class="ft-k">Type</p><p class="ft-v">Inter for everything you read. Libre Baskerville italic for the one word that matters.</p></div>
         <div><p class="ft-k">Colour</p><div class="sws" aria-hidden="true"><i style="background:#0B57D0"></i><i style="background:#FDE293"></i><i style="background:#34A853"></i><i style="background:#D93025"></i><i style="background:#1F1F1F"></i><i style="background:#F8F9FA"></i></div><p class="ft-v">One blue for action. Yellow for emphasis. Green for nodes. Red for measurement.</p></div>
         <div><p class="ft-k">Motion</p><p class="ft-v"><code>standard (.2, 0, 0, 1)</code><br><code>decelerate (.05, .7, .1, 1)</code><br><code>spring (.34, 1.56, .64, 1)</code></p></div>
-        <div><p class="ft-k">Made with</p><p class="ft-v">Designed by hand, built with Claude, no templates. Nav is scripted and only knows what’s on this page. Every sound is synthesised in your browser.</p></div>
+        <div><p class="ft-k">Made with</p><p class="ft-v">Designed by me, built with Claude. Nav is scripted and only knows what’s on this page. Every sound is synthesised in your browser.</p></div>
       </div>
-      <p class="ft-made rv">Every metaphor, concept and detail on this page was thought through by me. <b>No templates, anywhere.</b> This is the eighth concept; seven others were built and thrown away to get here. The thinking and the craft are mine. Claude helped bring it to life in code.</p>
       <div class="ft-base"><span>© 2026 M.Pranav</span><span><span class="dk">Press the grid icon up top to see the layout · </span><a href="#top">Back to top ↑</a></span></div>
     </footer>
   </main>
@@ -5594,7 +6310,7 @@ void main(){
   <div class="lb" id="lb" aria-hidden="true" onClick="{{lbClose}}"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="><p id="lb-c"></p></div>
   <div class="fm" id="fm" role="dialog" aria-modal="true" aria-label="The film. Who was it built for." aria-hidden="true" onClick="{{fmBack}}">
     <div class="fm-box">
-      <video class="fm-v" id="fm-v" controls playsinline preload="none"></video>
+      <video class="fm-v" id="fm-v" controls="" playsinline="" preload="none"></video>
       <button class="fm-x" id="fm-x" type="button" aria-label="Close the film" onClick="{{fmClose}}"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l10 10M13 3L3 13"></path></svg></button>
     </div>
   </div>
@@ -5609,8 +6325,8 @@ void main(){
     <button class="vt-x" onClick="{{numClose}}" aria-label="Close"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M3 3l6 6M9 3 3 9"></path></svg></button>
     <div class="vt-body">
       <h2 class="vt-h" id="vt-h">Some numbers stay in the building.</h2>
-      <p class="vt-bait"><b>Yes, that was bait.</b> Bait and switch is a dark pattern. Consider it the only one on this site.</p>
-      <p class="vt-p">The metrics, screens and research behind {{vtProj}} belong to {{vtOrg}}. I’m glad to walk you through them in person, with full respect for the data that stays proprietary.</p>
+      <p class="vt-bait"><b>Yes, that was bait.</b> The only dark pattern on this site.</p>
+      <p class="vt-p">The numbers behind {{vtProj}} belong to {{vtOrg}}. I can walk you through them in person.</p>
       <div class="vt-acts">
         <a class="vb" id="vb" href="https://www.linkedin.com/in/mpranav/" target="_blank" rel="noopener" onClick="{{numMailClick}}" data-cur="open" aria-label="Request a walkthrough. Opens my LinkedIn profile.">
           <canvas class="vb-c" id="vb-c" aria-hidden="true"></canvas>
@@ -5618,7 +6334,6 @@ void main(){
           <canvas class="vb-g" id="vb-g" aria-hidden="true"></canvas>
         </a>
       </div>
-      <p class="vt-hint"><span class="ck">Don't be shy. Come closer.</span><span class="tp">Don't be shy. Reach for it.</span></p>
       <button class="vt-copy" onClick="{{numCopy}}" data-cur="copy">mpranav991@gmail.com <b>{{vtCopyL}}</b></button>
     </div>
   </div>
